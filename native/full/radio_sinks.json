@@ -1,0 +1,6 @@
+{
+  "file_calls": {
+    "scripts/ui/radio_chip.gdc": { "width": 1, "words": 3 }
+  },
+  "files": ["scripts/ui/radio_chip.gdc"]
+}

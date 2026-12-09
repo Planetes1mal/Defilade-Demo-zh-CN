@@ -1,0 +1,182 @@
+[
+  {
+    "context": "ui",
+    "source": "Six sides, every army on the map twice. Everyone for himself.",
+    "target": "六方混战。三个阵营各有两支队伍，每支队伍各自为战。"
+  },
+  {
+    "context": "ui",
+    "source": "Three sides, one of each army. Every side fights the other two.",
+    "target": "三方混战。三个阵营各占一方，彼此交战。"
+  },
+  {
+    "context": "script",
+    "source": "Your note comes to us with a picture of your screen and the match so far.",
+    "target": "提交反馈时，会一并附上当时的屏幕截图和截至提交时的对局记录。"
+  },
+  {
+    "context": "script",
+    "source": "A MAN AT %d M",
+    "target": "目标位于 %d 米处"
+  },
+  {
+    "context": "script",
+    "source": "LEFT TO LIVE",
+    "target": "失血倒计时"
+  },
+  {
+    "context": "script",
+    "source": "WHAT IT TAKES",
+    "target": "击毁所需命中数"
+  },
+  {
+    "context": "ui",
+    "source": "Your newest recordings. Pick one and it goes on Defilade Clips at full quality.",
+    "target": "这里列出了你最近的录像。选择一段即可按原画质上传到 Defilade Clips。"
+  },
+  {
+    "context": "ui",
+    "source": "Not sent",
+    "target": "上传失败"
+  },
+  {
+    "context": "ui",
+    "source": "   about %d min left",
+    "target": "   约剩 %d 分钟"
+  },
+  {
+    "context": "ui",
+    "source": "Your one currency. It pays for bases, buildings, men and vehicles; the counter at the top of the console is what you have.",
+    "target": "补给是唯一可花费的资源。建造基地或建筑、招募士兵、购买载具都要消耗补给。控制台顶部显示剩余补给。"
+  },
+  {
+    "context": "ui",
+    "source": "Three sandbagged posts, A B C, lie across the middle of the map. Men on foot standing on one for %d seconds, with none of the enemy's there, take it. Each you hold adds %d men a minute to your manpower, shown beside MEN at the top of the console.",
+    "target": "地图中部有 A、B、C 三个带沙袋的据点。没有敌军时，徒步士兵在据点内停留 %d 秒即可占领。每控制一处，每分钟可获得 %d 人力。控制台顶部的「人力」栏显示当前数值。"
+  },
+  {
+    "context": "ui",
+    "source": "You can own %d bases on a standard map, %d on large and %d on huge, sites included; taking one of theirs can put you over, but you build no more until you are back under. ",
+    "target": "标准地图最多可拥有 %d 座基地，大型地图为 %d 座，超大地图为 %d 座，施工中的基地也计入。夺取敌方基地可能让你超过上限，基地数降到上限以下后才能继续建造。 "
+  },
+  {
+    "context": "ui",
+    "source": "You can only stake a base where your men are standing, and a site holds no ground until it is finished: the first base up takes it. ",
+    "target": "只能在己方士兵所在的位置选定工地。工地完工后才会控制这片区域，先完工的一方占领该处。 "
+  },
+  {
+    "context": "ui",
+    "source": "Select some men and press CREATE SQUAD in the bottom left, or Shift+S. A squad moves in formation, picking its shape for the ground unless you choose one in its panel, and works better the longer its men stay together. Click one man and you have the whole squad; Shift-click takes just him. ",
+    "target": "选中几名士兵，点击左下角的「创建小队」或按 Shift+S。小队会保持队形移动。可在小队面板中指定队形，否则小队会按地形自行选择。队员一起行动的时间越久，配合越好。点击一名士兵会选中整支小队，按住 Shift 再点击则只选中这名士兵。 "
+  },
+  {
+    "context": "ui",
+    "source": "Every squad and vehicle is listed at the top left: click one to select it, again to go to it. Press a squad's number to select it, twice to jump to it. Ctrl and a number remembers what you have selected as a group; nobody changes squad. CREATE SQUAD adds men or a vehicle to a squad, DETACH takes it out. ",
+    "target": "左上角列出了所有小队和载具。点击一次可选中，再点击一次可将镜头移过去。按小队编号也可选中小队，连按两次可将镜头移到小队所在位置。按住 Ctrl 再按数字键可保存当前选择，单位所属小队不会改变。点击「创建小队」可将士兵或载具加入小队，点击「离队」可将其移出。 "
+  },
+  {
+    "context": "ui",
+    "source": "Press a squad's number to select it, twice to jump to it; Ctrl and a number puts what you have selected into that squad, vehicles too. ",
+    "target": "按小队编号可选中小队，连按两次可将镜头移到小队所在位置。按住 Ctrl 再按数字键可将选中的单位编入对应小队，载具也可以加入。 "
+  },
+  {
+    "context": "ui",
+    "source": "? or a click on SUPPLY shows this again.   ESC or click to close.",
+    "target": "按 ? 键或点击「补给」可重新打开说明。   按 ESC 或点击说明可将其关闭。"
+  },
+  {
+    "context": "ui",
+    "source": "Click one of your bases and press RALLY POINT and everything you train after that heads straight there by the fastest road.",
+    "target": "选择一座己方基地，再点击「集结点」。之后训练出的单位会沿用时最短的路线前往集结点。"
+  },
+  {
+    "context": "ui",
+    "source": "REPLAYS on the main menu keeps your last 20 single player matches, the camera is yours, SPACE stops it and comma and full stop slow it down or speed it up.",
+    "target": "主菜单的「回放」会保留最近 20 场单人对局。播放时可以自由移动镜头。按 SPACE 暂停，按逗号键（,）减速，按句号键（.）加速。"
+  },
+  {
+    "context": "ui",
+    "source": "Hold shift or alt and right click to add more points to a move, your men and vehicles will go through them in order.",
+    "target": "按住 Shift 或 Alt，再点击鼠标右键，可在移动路线上添加途经点。士兵和载具会依次经过各点。"
+  },
+  {
+    "context": "ui",
+    "source": "Click one of your guys and you get his whole squad, hold shift and click one guy if you only want him, whatever you tell him next only he does and the rest of the squad carries on.",
+    "target": "点击一名士兵会选中整支小队。要单独指挥某名士兵，按住 Shift 再点击这名士兵。只有这名士兵会执行下一道命令，其他队员会继续当前行动。"
+  },
+  {
+    "context": "ui",
+    "source": "Select some men and press CREATE SQUAD or shift and S, they become one squad with a leader and move and fight together.",
+    "target": "选中几名士兵，点击「创建小队」或按 Shift+S，即可组成一支由队长带领、统一行动的小队。"
+  },
+  {
+    "context": "ui",
+    "source": "Press control and a number to save what you have selected, press the number to get them back and press it twice to jump the camera to them, on a Mac it is command.",
+    "target": "按住 Ctrl 再按数字键可保存当前选择。按同一个数字键可重新选中这组单位，连按两次可将镜头移到这组单位的位置。Mac 上请用 Command 键。"
+  },
+  {
+    "context": "ui",
+    "source": "Click any building to bring up its floors from any zoom, click a floor number to see inside, or hold alt and turn the mouse wheel to step through the floors, on a Mac it is option.",
+    "target": "在任意缩放比例下，点击建筑即可显示楼层。点击楼层编号可查看内部，也可以按住 Alt 并滚动鼠标滚轮来切换楼层。Mac 上请用 Option 键。"
+  },
+  {
+    "context": "ui",
+    "source": "NO SIDE IS LEFT STANDING",
+    "target": "各方已无可作战部队"
+  },
+  {
+    "context": "ui",
+    "source": "THE ENEMY HAS NOBODY LEFT",
+    "target": "敌方场上已无可作战部队"
+  },
+  {
+    "context": "ui",
+    "source": "YOUR INFANTRY ARE GONE AND YOU HAVE NO BASE",
+    "target": "己方已无步兵，也没有基地"
+  },
+  {
+    "context": "ui",
+    "source": "EVERY ENEMY PLAYER IS DESTROYED",
+    "target": "所有敌方玩家均已出局"
+  },
+  {
+    "context": "ui",
+    "source": "NOTHING IS LEFT STANDING ON EITHER SIDE",
+    "target": "双方已无可作战部队"
+  },
+  {
+    "context": "ui",
+    "source": "the fight stops here, judged on what each side has left",
+    "target": "立即结束战斗，按各方剩余兵力判定胜负"
+  },
+  {
+    "context": "ui",
+    "source": "Recording a replay costs frames while you play. In big battles it can take up to about %d%% of them, around one in five.",
+    "target": "录制回放会降低游戏帧率。大型战斗中，帧率最多约下降 %d%%，也就是约五分之一。"
+  },
+  {
+    "context": "ui",
+    "source": "In small battles you will hardly notice it. You can switch it off again here whenever you like.",
+    "target": "小规模战斗中的帧率变化通常不明显。随时可以在这里关闭录制。"
+  },
+  {
+    "context": "ui",
+    "source": "ABOUT %d MIN",
+    "target": "约 %d 分钟"
+  },
+  {
+    "context": "ui",
+    "source": "No replays yet. Every single-player match you play is kept here, and you can watch it again.",
+    "target": "暂无回放。单人对局的回放会自动保存在这里，供你重看。"
+  },
+  {
+    "context": "ui",
+    "source": "Every single-player match you play is kept here, the newest %d. Press one to watch it.",
+    "target": "这里最多保留最近的 %d 场单人对局回放，点击即可观看。"
+  },
+  {
+    "context": "ui",
+    "source": "OTHER BUILD · ",
+    "target": "不同游戏版本 · "
+  }
+]

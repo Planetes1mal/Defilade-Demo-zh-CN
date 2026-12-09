@@ -1,0 +1,32 @@
+[
+  {
+    "context": "script:scripts/ui/radio_chip.gd",
+    "source": "NO",
+    "target": "没听见"
+  },
+  {
+    "context": "script:scripts/ui/radio_chip.gd",
+    "source": "CLEAR",
+    "target": "安全了"
+  },
+  {
+    "context": "script:scripts/ui/radio_chip.gd",
+    "source": "OVER",
+    "target": "完毕"
+  },
+  {
+    "context": "script:scripts/ui/radio_chip.gd",
+    "source": "CHARGE",
+    "target": "冲啊"
+  },
+  {
+    "context": "script:scripts/ui/radio_chip.gd",
+    "source": "SPECIALIST",
+    "target": "专业兵"
+  },
+  {
+    "context": "script:scripts/ui/radio_chip.gd",
+    "source": "TANKS",
+    "target": "有坦克"
+  }
+]

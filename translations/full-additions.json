@@ -1,0 +1,1497 @@
+[
+  {
+    "context": "ui",
+    "source": "the game no longer crashes in its first seconds after launch on some pcs, it was the sound starting up while the menu music played",
+    "target": "修复了部分电脑在游戏启动后几秒内崩溃的问题。原因是声音系统启动时，主菜单音乐已经开始播放。"
+  },
+  {
+    "context": "ui",
+    "source": "with a fan translation installed the game no longer crashes every time you close it",
+    "target": "安装社区汉化后，退出游戏时不再每次都崩溃。"
+  },
+  {
+    "context": "ui",
+    "source": "RESTART no longer carries the last match into the new one. a burning ammo truck, falling bombs, missiles and shells in the air are gone when the new match starts and can no longer blow up your new base or your first truck",
+    "target": "重新开始时会清空上一局。起火的弹药车以及仍在空中的炸弹、导弹和炮弹，不会再带到新对局里炸掉你的基地或第一辆卡车。"
+  },
+  {
+    "context": "ui",
+    "source": "switching to fullscreen or turning VSYNC on or off now lets the screen settle before the game draws again, which should stop the crash some of you got right after the switch",
+    "target": "切换全屏或开关垂直同步后，游戏会等显示模式稳定再继续绘制，以解决部分玩家切换后立即崩溃的问题。"
+  },
+  {
+    "context": "ui",
+    "source": "a second match in the same session now loads its effects a few at a time, which should stop the long freeze as it starts",
+    "target": "同一次启动后的第二场对局会分批加载特效，有助于消除开局时的长时间卡顿。"
+  },
+  {
+    "context": "ui",
+    "source": "fixed an error at launch on some pcs that kept a few parts of the game from starting",
+    "target": "修复了部分电脑启动时出现错误、导致部分游戏功能未能启动的问题。"
+  },
+  {
+    "context": "ui",
+    "source": "new FILL SCREEN option in OPTIONS under INTERFACE. turn it on and the black bars on an ultrawide monitor or a taller laptop screen become more of the battlefield",
+    "target": "在「设置」的「界面」下新增了「铺满屏幕」。开启后，超宽显示器两侧或较高笔记本屏幕上下的黑边会显示更多战场。"
+  },
+  {
+    "context": "ui",
+    "source": "nothing you saw before moves or changes size, the bars just turn into more map. wider screens see more to the sides and taller ones more above and below",
+    "target": "原先可见的内容位置和大小都不变。宽屏可以多看见左右两侧，高屏可以多看见上下两侧。"
+  },
+  {
+    "context": "ui",
+    "source": "the battle fills the screen, the menus keep their shape",
+    "target": "战场会铺满屏幕，菜单保持原有比例。"
+  },
+  {
+    "context": "ui",
+    "source": "zoomed all the way out a wide screen sees as much ground as a normal screen does, just wider and a bit shorter",
+    "target": "镜头拉到最远时，宽屏和普通屏幕可见的地面面积相当，宽屏左右更宽、上下略窄。"
+  },
+  {
+    "context": "ui",
+    "source": "off by default, so nothing changes until you turn it on",
+    "target": "默认关闭，需要时可以手动开启。"
+  },
+  {
+    "context": "ui",
+    "source": "press SPACE in the skirmish or the TUTORIAL to pause the battle. you can still move and turn the camera, select your men, give orders, set waypoints, build and buy units while it is paused",
+    "target": "在遭遇战或教程中按空格键暂停战斗。暂停时仍可移动和旋转镜头、选择士兵、下达命令、设置路径点、建造建筑和购买单位。"
+  },
+  {
+    "context": "ui",
+    "source": "press SPACE again and everyone carries out what you told them",
+    "target": "再按一次空格键，单位就会执行你刚刚安排的命令。"
+  },
+  {
+    "context": "ui",
+    "source": "the PAUSE button is in the top left too, next to the other buttons",
+    "target": "左上角的其他按钮旁也有暂停按钮。"
+  },
+  {
+    "context": "ui",
+    "source": "the ai gets nothing out of a pause either. its plans and timers stop with the game, so a long pause no longer makes it give up an attack or surrender early",
+    "target": "暂停时 AI 的计划和计时器也会停止。长时间暂停不会再让 AI 放弃进攻或提前投降。"
+  },
+  {
+    "context": "ui",
+    "source": "the most common crash is fixed, the one where the game closed in the middle of a match with no warning. that was a bug in how the engine handles something that is already gone",
+    "target": "修复了最常见的一种崩溃：游戏在对局中途毫无预兆地关闭。原因是引擎错误处理了已经消失的对象。"
+  },
+  {
+    "context": "ui",
+    "source": "a second mid match crash is fixed too, it came from a light going out next to something that had just changed",
+    "target": "还修复了另一种对局中途崩溃的问题，起因是旁边的物体发生变化时，一盏灯刚好熄灭。"
+  },
+  {
+    "context": "ui",
+    "source": "turning vsync off, or switching between fullscreen and windowed, no longer freezes the picture while the game keeps running",
+    "target": "关闭垂直同步或在全屏与窗口模式之间切换时，不会再出现游戏继续运行、画面却卡住的现象。"
+  },
+  {
+    "context": "ui",
+    "source": "windows runs on a new build of the engine for this, so if the game does not start or crashes more after this update please tell me right away",
+    "target": "Windows 版已为此换用新版引擎。如果更新后无法启动，或崩溃比以前更频繁，请及时反馈。"
+  },
+  {
+    "context": "ui",
+    "source": "no more heavy breathing on the west radio before they talk, just a cough now and then. the east keeps theirs",
+    "target": "西方阵营的无线电在发言前不再有沉重的呼吸声，偶尔还会咳嗽。东方阵营保留了原有的呼吸声。"
+  },
+  {
+    "context": "ui",
+    "source": "crashes inside the nvidia driver on some of the newest laptop cards",
+    "target": "部分配备较新型号 NVIDIA 显卡的笔记本仍可能在显卡驱动中崩溃。"
+  },
+  {
+    "context": "ui",
+    "source": "the trench to an outpost now goes around yard fences, walls and tree trunks instead of being dug right under them, so your guys no longer get stuck at a fence on the way to the outpost",
+    "target": "通往前哨的战壕现在会绕过栅栏、墙壁和树干。士兵前往前哨时，不会再卡在栅栏边。"
+  },
+  {
+    "context": "ui",
+    "source": "an outpost can no longer go down with a tree or a fence standing inside its pit, that spot now says NO ROOM HERE",
+    "target": "前哨不能再建在工事范围内有树或栅栏的位置。此时会提示「此处空间不足」。"
+  },
+  {
+    "context": "ui",
+    "source": "laptops with built in graphics that cannot hold the menu now restart straight into the older pcs mode instead of closing on the first start",
+    "target": "集成显卡笔记本如果连菜单都无法正常显示，首次启动后将直接以旧电脑模式重启游戏。"
+  },
+  {
+    "context": "ui",
+    "source": "if your graphics card stops answering and the game closes, the next start drops the graphics one level by itself so it does not happen again. on the cards that lose it most it starts in the older pcs mode. on nvidia cards this does not catch every case yet",
+    "target": "显卡停止响应导致游戏关闭时，下次启动会自动降低一档画质。频繁出现此问题的显卡会直接使用旧电脑模式。部分 NVIDIA 显卡的异常目前仍无法检测到。"
+  },
+  {
+    "context": "ui",
+    "source": "if some of the games files are damaged the game now tells you, and how to mend them in steam, instead of closing at the menu every time",
+    "target": "游戏文件损坏时，现在会提示如何在 Steam 中修复文件，不会再每次都在菜单处直接关闭。"
+  },
+  {
+    "context": "ui",
+    "source": "the two most common crashes in the middle of a match, and the picture freezing when you turn vsync off. those fixes come to the demo next",
+    "target": "仍待修复的有两种最常见的对局中途崩溃，以及关闭垂直同步后画面冻结的问题。修复将在下次 Demo 更新中推出。"
+  },
+  {
+    "context": "ui",
+    "source": "CRASH FIXES",
+    "target": "崩溃修复"
+  },
+  {
+    "context": "script",
+    "source": "crash fixes",
+    "target": "崩溃修复"
+  },
+  {
+    "context": "ui",
+    "source": "FIXES",
+    "target": "问题修复"
+  },
+  {
+    "context": "script",
+    "source": "fixes",
+    "target": "问题修复"
+  },
+  {
+    "context": "ui",
+    "source": "FILL THE SCREEN",
+    "target": "铺满屏幕"
+  },
+  {
+    "context": "script",
+    "source": "fill the screen",
+    "target": "铺满屏幕"
+  },
+  {
+    "context": "ui",
+    "source": "TACTICAL PAUSE",
+    "target": "战术暂停"
+  },
+  {
+    "context": "script",
+    "source": "tactical pause",
+    "target": "战术暂停"
+  },
+  {
+    "context": "ui",
+    "source": "RADIO",
+    "target": "无线电"
+  },
+  {
+    "context": "script",
+    "source": "radio",
+    "target": "无线电"
+  },
+  {
+    "context": "ui",
+    "source": "STILL ON THE LIST",
+    "target": "仍待修复"
+  },
+  {
+    "context": "script",
+    "source": "still on the list",
+    "target": "仍待修复"
+  },
+  {
+    "context": "ui",
+    "source": "OUTPOSTS",
+    "target": "前哨"
+  },
+  {
+    "context": "script",
+    "source": "outposts",
+    "target": "前哨"
+  },
+  {
+    "context": "script",
+    "source": "crash fixes, fixes, fill the screen",
+    "target": "崩溃修复、问题修复、铺满屏幕"
+  },
+  {
+    "context": "script",
+    "source": "crash fixes, radio",
+    "target": "崩溃修复、无线电"
+  },
+  {
+    "context": "script",
+    "source": "outposts, crash fixes",
+    "target": "前哨、崩溃修复"
+  },
+  {
+    "context": "ui",
+    "source": "%d JAN",
+    "target": "1月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d JAN",
+    "target": "1月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d FEB",
+    "target": "2月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d FEB",
+    "target": "2月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d MAR",
+    "target": "3月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d MAR",
+    "target": "3月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d APR",
+    "target": "4月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d APR",
+    "target": "4月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d MAY",
+    "target": "5月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d MAY",
+    "target": "5月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d JUN",
+    "target": "6月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d JUN",
+    "target": "6月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d JUL",
+    "target": "7月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d JUL",
+    "target": "7月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d AUG",
+    "target": "8月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d AUG",
+    "target": "8月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d SEP",
+    "target": "9月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d SEP",
+    "target": "9月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d OCT",
+    "target": "10月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d OCT",
+    "target": "10月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d NOV",
+    "target": "11月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d NOV",
+    "target": "11月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d DEC",
+    "target": "12月%d日"
+  },
+  {
+    "context": "script",
+    "source": "%d DEC",
+    "target": "12月%d日"
+  },
+  {
+    "context": "ui",
+    "source": "%d fps   frame %.1f ms  (p95 %.1f)",
+    "target": "%d 帧/秒   帧耗时 %.1f 毫秒  （第 95 百分位 %.1f）"
+  },
+  {
+    "context": "ui",
+    "source": "cpu  process %.1f  physics %.1f ms",
+    "target": "CPU  主循环 %.1f  物理 %.1f 毫秒"
+  },
+  {
+    "context": "ui",
+    "source": "render  cpu %.1f  gpu %s",
+    "target": "渲染  CPU %.1f  GPU %s"
+  },
+  {
+    "context": "ui",
+    "source": "draws %d   3D %dx%d of %dx%d",
+    "target": "绘制调用 %d   3D 分辨率 %d×%d，窗口 %d×%d"
+  },
+  {
+    "context": "ui",
+    "source": "zoom %d   men %d px tall",
+    "target": "镜头缩放 %d   士兵高度 %d 像素"
+  },
+  {
+    "context": "ui",
+    "source": "n/a",
+    "target": "无数据"
+  },
+  {
+    "context": "ui",
+    "source": "the men think, see and shoot the same at every preset. Renderer: %s",
+    "target": "各档画质下，士兵的决策、视野和射击表现相同。渲染器：%s"
+  },
+  {
+    "context": "ui",
+    "source": "TODAY %d:%02d",
+    "target": "今天 %d:%02d"
+  },
+  {
+    "context": "ui",
+    "source": "YESTERDAY %d:%02d",
+    "target": "昨天 %d:%02d"
+  },
+  {
+    "context": "ui",
+    "source": "TODAY %02d:%02d",
+    "target": "今天 %02d:%02d"
+  },
+  {
+    "context": "ui",
+    "source": "YESTERDAY %02d:%02d",
+    "target": "昨天 %02d:%02d"
+  },
+  {
+    "context": "ui",
+    "source": "TODAY %s · %s",
+    "target": "今天 %s · %s"
+  },
+  {
+    "context": "ui",
+    "source": "YESTERDAY %s · %s",
+    "target": "昨天 %s · %s"
+  },
+  {
+    "context": "ui",
+    "source": "EASTERN FRONT VILLAGE · TUTORIAL",
+    "target": "东线村庄 · 教程"
+  },
+  {
+    "context": "ui",
+    "source": "Give Feedback",
+    "target": "提交反馈"
+  },
+  {
+    "context": "ui",
+    "source": "Tell us about your issue",
+    "target": "请描述你遇到的问题"
+  },
+  {
+    "context": "ui",
+    "source": "Your name (optional)",
+    "target": "你的姓名（选填）"
+  },
+  {
+    "context": "ui",
+    "source": "Contact email (optional)",
+    "target": "联系邮箱（选填）"
+  },
+  {
+    "context": "ui",
+    "source": "Submit",
+    "target": "提交"
+  },
+  {
+    "context": "script",
+    "source": "NORTH BRIDGE",
+    "target": "北桥"
+  },
+  {
+    "context": "script",
+    "source": "NORTH PASS",
+    "target": "北山口"
+  },
+  {
+    "context": "script",
+    "source": "NORTH HILL",
+    "target": "北高地"
+  },
+  {
+    "context": "script",
+    "source": "NORTH HAMLET",
+    "target": "北村"
+  },
+  {
+    "context": "script",
+    "source": "CITY NORTH",
+    "target": "城北"
+  },
+  {
+    "context": "script",
+    "source": "SOUTH BRIDGE",
+    "target": "南桥"
+  },
+  {
+    "context": "script",
+    "source": "SOUTH PASS",
+    "target": "南山口"
+  },
+  {
+    "context": "script",
+    "source": "SOUTH HILL",
+    "target": "南高地"
+  },
+  {
+    "context": "script",
+    "source": "SOUTH HAMLET",
+    "target": "南村"
+  },
+  {
+    "context": "script",
+    "source": "CITY SOUTH",
+    "target": "城南"
+  },
+  {
+    "context": "script",
+    "source": "EAST BRIDGE",
+    "target": "东桥"
+  },
+  {
+    "context": "script",
+    "source": "EAST PASS",
+    "target": "东山口"
+  },
+  {
+    "context": "script",
+    "source": "EAST HILL",
+    "target": "东高地"
+  },
+  {
+    "context": "script",
+    "source": "EAST HAMLET",
+    "target": "东村"
+  },
+  {
+    "context": "script",
+    "source": "CITY EAST",
+    "target": "城东"
+  },
+  {
+    "context": "script",
+    "source": "WEST BRIDGE",
+    "target": "西桥"
+  },
+  {
+    "context": "script",
+    "source": "WEST PASS",
+    "target": "西山口"
+  },
+  {
+    "context": "script",
+    "source": "WEST HILL",
+    "target": "西高地"
+  },
+  {
+    "context": "script",
+    "source": "WEST HAMLET",
+    "target": "西村"
+  },
+  {
+    "context": "script",
+    "source": "CITY WEST",
+    "target": "城西"
+  },
+  {
+    "context": "script",
+    "source": "NORTHEAST BRIDGE",
+    "target": "东北桥"
+  },
+  {
+    "context": "script",
+    "source": "NORTHEAST PASS",
+    "target": "东北山口"
+  },
+  {
+    "context": "script",
+    "source": "NORTHEAST HILL",
+    "target": "东北高地"
+  },
+  {
+    "context": "script",
+    "source": "NORTHEAST HAMLET",
+    "target": "东北村"
+  },
+  {
+    "context": "script",
+    "source": "CITY NORTHEAST",
+    "target": "城东北"
+  },
+  {
+    "context": "script",
+    "source": "NORTHWEST BRIDGE",
+    "target": "西北桥"
+  },
+  {
+    "context": "script",
+    "source": "NORTHWEST PASS",
+    "target": "西北山口"
+  },
+  {
+    "context": "script",
+    "source": "NORTHWEST HILL",
+    "target": "西北高地"
+  },
+  {
+    "context": "script",
+    "source": "NORTHWEST HAMLET",
+    "target": "西北村"
+  },
+  {
+    "context": "script",
+    "source": "CITY NORTHWEST",
+    "target": "城西北"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHEAST BRIDGE",
+    "target": "东南桥"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHEAST PASS",
+    "target": "东南山口"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHEAST HILL",
+    "target": "东南高地"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHEAST HAMLET",
+    "target": "东南村"
+  },
+  {
+    "context": "script",
+    "source": "CITY SOUTHEAST",
+    "target": "城东南"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHWEST BRIDGE",
+    "target": "西南桥"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHWEST PASS",
+    "target": "西南山口"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHWEST HILL",
+    "target": "西南高地"
+  },
+  {
+    "context": "script",
+    "source": "SOUTHWEST HAMLET",
+    "target": "西南村"
+  },
+  {
+    "context": "script",
+    "source": "CITY SOUTHWEST",
+    "target": "城西南"
+  },
+  {
+    "context": "script",
+    "source": "REPLAY",
+    "target": "回放"
+  },
+  {
+    "context": "script",
+    "source": "THE END",
+    "target": "回放结束"
+  },
+  {
+    "context": "script",
+    "source": "THEIR VIEW",
+    "target": "玩家视角"
+  },
+  {
+    "context": "script",
+    "source": "PAUSE  SPACE      SPEED  ,  .      THEIR VIEW  V      MENU  ESC",
+    "target": "暂停  空格      调速  ,  .      玩家视角  V      菜单  Esc"
+  },
+  {
+    "context": "script",
+    "source": "PAUSED BY THE HOST",
+    "target": "房主已暂停游戏"
+  },
+  {
+    "context": "ui",
+    "source": "what happened?   ENTER to save  ·  ESC to skip",
+    "target": "发生了什么？   按 Enter 保存  ·  按 Esc 跳过"
+  },
+  {
+    "context": "ui",
+    "source": "WEST  %d of %d left       EAST  %d of %d left\nbattle time  %s",
+    "target": "西方  剩余 %d / %d       东方  剩余 %d / %d\n战斗用时  %s"
+  },
+  {
+    "context": "ui",
+    "source": "ActorCore motion capture",
+    "target": "ActorCore 动作捕捉素材"
+  },
+  {
+    "context": "ui",
+    "source": "Cover (Rifle) Animset Pro",
+    "target": "持枪掩护动作（Cover (Rifle) Animset Pro）"
+  },
+  {
+    "context": "ui",
+    "source": "Rifle Locomotion Pro",
+    "target": "持枪移动动作（Rifle Locomotion Pro）"
+  },
+  {
+    "context": "ui",
+    "source": "Crouch Rifle Animation",
+    "target": "持枪蹲姿动作（Crouch Rifle Animation）"
+  },
+  {
+    "context": "ui",
+    "source": "Med & Healing Animations",
+    "target": "救治动作（Med & Healing Animations）"
+  },
+  {
+    "context": "ui",
+    "source": "Tactical Hand Signal Anim Set",
+    "target": "战术手势（Tactical Hand Signal Anim Set）"
+  },
+  {
+    "context": "ui",
+    "source": "Quick Motion - NPC Carry & Pick Up Kit",
+    "target": "NPC 搬运和拾取动作（Quick Motion - NPC Carry & Pick Up Kit）"
+  },
+  {
+    "context": "ui",
+    "source": "GUNFIRE HD Pro, Bell 206 Helicopter HD Pro",
+    "target": "枪声与贝尔 206 直升机音效（GUNFIRE HD Pro、Bell 206 Helicopter HD Pro）"
+  },
+  {
+    "context": "ui",
+    "source": "The Outdoor Gun Acoustics Library, The Indoor Gun Acoustics Library, The Warfare Library 3",
+    "target": "室内外枪声和战场音效（The Outdoor Gun Acoustics Library、The Indoor Gun Acoustics Library、The Warfare Library 3）"
+  },
+  {
+    "context": "ui",
+    "source": "Inter, with the Inter Project Authors",
+    "target": "与 Inter 项目作者共同制作的 Inter 字体"
+  },
+  {
+    "context": "ui",
+    "source": "Juan Linietsky, Ariel Manzur and the Godot contributors (godotengine.org)",
+    "target": "Juan Linietsky、Ariel Manzur 和 Godot 贡献者（godotengine.org）"
+  },
+  {
+    "context": "ui",
+    "source": "GP Garcia, Chris Ridenour and contributors",
+    "target": "GP Garcia、Chris Ridenour 及其他贡献者"
+  },
+  {
+    "context": "ui",
+    "source": "\"Stretcher\"",
+    "target": "担架（\"Stretcher\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"ZIL157 P-15 Flat Face radar\"",
+    "target": "ZIL-157 车载 P-15 雷达（\"ZIL157 P-15 Flat Face radar\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Pickup Truck\"",
+    "target": "皮卡（\"Pickup Truck\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Rusty truck\"",
+    "target": "锈蚀的卡车（\"Rusty truck\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"MANPADS model 9K333 Verba\"",
+    "target": "9K333“柳树”便携式防空系统模型（\"MANPADS model 9K333 Verba\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Wheel Barrow\"",
+    "target": "独轮手推车（\"Wheel Barrow\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Hind Attack Helicopter\"",
+    "target": "“雌鹿”武装直升机（\"Hind Attack Helicopter\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"M2 Browning\"",
+    "target": "勃朗宁 M2（\"M2 Browning\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Mortar 60\"",
+    "target": "60 毫米迫击炮（\"Mortar 60\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Tank Trap\"",
+    "target": "反坦克障碍（\"Tank Trap\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Ural 4320\"",
+    "target": "乌拉尔 4320 卡车（\"Ural 4320\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Destroyed Car 07 (Raw Scan)\", \"Destroyed Car 03 (Raw Scan)\", \"Gutted Junkyard Car (Free Raw Scan)\", \"Destroyed Car 03 / Backrooms Car (Gameready ver)\"",
+    "target": "多种损毁车辆的扫描模型和游戏模型（\"Destroyed Car 07 (Raw Scan)\", \"Destroyed Car 03 (Raw Scan)\", \"Gutted Junkyard Car (Free Raw Scan)\", \"Destroyed Car 03 / Backrooms Car (Gameready ver)\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Coniferous Forest Assets Pack\", \"Various Forest Assets Pack\"",
+    "target": "针叶林及其他森林素材包（\"Coniferous Forest Assets Pack\", \"Various Forest Assets Pack\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Highpoly rocks - Free Download\"",
+    "target": "高精度岩石模型（\"Highpoly rocks - Free Download\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Set of Modular Rocks\"",
+    "target": "模块化岩石模型（\"Set of Modular Rocks\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Free Rock Assets Pack\"",
+    "target": "岩石素材包（\"Free Rock Assets Pack\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Realistic HD Rosemary willow (53/99)\", \"Realistic HD Chinese jungle geranium (8/10)\"",
+    "target": "迷迭香柳和龙船花高清模型（\"Realistic HD Rosemary willow (53/99)\", \"Realistic HD Chinese jungle geranium (8/10)\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Lemon Grass\"",
+    "target": "柠檬草（\"Lemon Grass\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Low Poly Stylized 2D Grass\"",
+    "target": "低多边形风格的二维草地（\"Low Poly Stylized 2D Grass\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"Metal Crate\"",
+    "target": "金属箱（\"Metal Crate\"）"
+  },
+  {
+    "context": "ui",
+    "source": "\"TOYOTA DO AFEGANISTÃO (LOW POLY)\"",
+    "target": "阿富汗丰田汽车低多边形模型（\"TOYOTA DO AFEGANISTÃO (LOW POLY)\"）"
+  },
+  {
+    "context": "ui",
+    "source": "DEMO · v0.1.212  build 04 Dec 06:23 · © 2026 RBGames",
+    "target": "试玩版 · v0.1.212  构建于 12 月 4 日 06:23 · © 2026 RBGames"
+  },
+  {
+    "context": "ui",
+    "source": "the men think, see and shoot the same at every preset. Renderer: vulkan",
+    "target": "画质不影响士兵的判断、视野或射击。渲染器：Vulkan"
+  },
+  {
+    "context": "ui",
+    "source": "the men think, see and shoot the same at every preset. Renderer: direct3d 12",
+    "target": "画质不影响士兵的判断、视野或射击。渲染器：Direct3D 12"
+  },
+  {
+    "context": "ui",
+    "source": "the men think, see and shoot the same at every preset. Renderer: metal",
+    "target": "画质不影响士兵的判断、视野或射击。渲染器：Metal"
+  },
+  {
+    "context": "ui",
+    "source": "the men think, see and shoot the same at every preset. Renderer: opengl (compatibility)",
+    "target": "画质不影响士兵的判断、视野或射击。渲染器：OpenGL（兼容模式）"
+  },
+  {
+    "context": "ui",
+    "source": "Could not open port %d (%s). Is another copy hosting?",
+    "target": "无法打开端口 %d（%s）。是否已有另一个游戏实例在主持对局？"
+  },
+  {
+    "context": "ui",
+    "source": "Hosting. Checking how players on the internet can reach you ...",
+    "target": "房间已建立，正在检查其他玩家能否从互联网连接……"
+  },
+  {
+    "context": "ui",
+    "source": "Hosting. Waiting for a player. ",
+    "target": "房间已建立，等待玩家加入。 "
+  },
+  {
+    "context": "ui",
+    "source": "Steam is not available on this machine.",
+    "target": "这台电脑上无法使用 Steam。"
+  },
+  {
+    "context": "ui",
+    "source": "Could not open the game on Steam (%s).",
+    "target": "未能通过 Steam 创建对局（%s）。"
+  },
+  {
+    "context": "ui",
+    "source": "Hosting on Steam. Waiting for the players ...",
+    "target": "已在 Steam 创建房间，等待玩家加入……"
+  },
+  {
+    "context": "ui",
+    "source": "Could not connect over Steam (%s).",
+    "target": "无法通过 Steam 连接（%s）。"
+  },
+  {
+    "context": "ui",
+    "source": "Connecting to the host over Steam ...",
+    "target": "正在通过 Steam 连接房主……"
+  },
+  {
+    "context": "ui",
+    "source": "Could not reach the host over Steam in %d s. Ask them whether their game is up, then JOIN THE MATCH again.",
+    "target": "%d 秒内未能通过 Steam 连上房主。请确认对方的游戏仍开着，再点「加入对局」。"
+  },
+  {
+    "context": "ui",
+    "source": "Connecting to the host over Steam ... %d s",
+    "target": "正在通过 Steam 连接房主……已等候 %d 秒"
+  },
+  {
+    "context": "ui",
+    "source": "Could not reach %s (%s)",
+    "target": "无法连接 %s（%s）"
+  },
+  {
+    "context": "ui",
+    "source": "Connecting to %s ...",
+    "target": "正在连接 %s……"
+  },
+  {
+    "context": "ui",
+    "source": "Could not reach %s.",
+    "target": "无法连接 %s。"
+  },
+  {
+    "context": "ui",
+    "source": "Could not reach %s in %d minutes. If they let you in with your RETURN CODE and it still did not work, one of the two routers will not allow it. Use Tailscale (both install it, then type their 100.x address).",
+    "target": "未能连接 %s，已等候 %d 分钟。如果房主已用你的回连码允许加入却仍未成功，可能是其中一端的路由器不支持这种连接方式。双方可以安装 Tailscale，再输入房主的 100.x 地址。"
+  },
+  {
+    "context": "ui",
+    "source": "No answer from %s yet (%d s).",
+    "target": "%s 尚未响应（已等候 %d 秒）。"
+  },
+  {
+    "context": "ui",
+    "source": " Is their game on the HOST page? Still trying ... (There is no RETURN CODE: the internet test servers did not answer this computer, so UDP may be blocked here.)",
+    "target": " 对方是否已打开「创建房间」？仍在尝试连接。测试服务器未响应这台电脑，因此没有回连码；此处的 UDP 连接可能受限。"
+  },
+  {
+    "context": "ui",
+    "source": " Their router may be keeping you out. Send them this RETURN CODE. They paste it on their HOST page under LET PLAYER IN:\n%s\nStill trying ...",
+    "target": " 对方的路由器可能拦住了连接。请把以下回连码发给房主，让对方粘贴到房间页的「允许玩家加入」栏：\n%s\n仍在尝试连接……"
+  },
+  {
+    "context": "ui",
+    "source": " (Your router gives every connection its own port, so this may not work: Tailscale will.)",
+    "target": " （你的路由器会为每个连接分配不同的端口，这种方式可能无效；也可以使用 Tailscale。）"
+  },
+  {
+    "context": "ui",
+    "source": "The host stopped answering.",
+    "target": "房主停止响应。"
+  },
+  {
+    "context": "ui",
+    "source": " (still replaying the war so far, %d s after LIVE)",
+    "target": " （仍在回放之前的战况，距进入实时状态已过 %d 秒）"
+  },
+  {
+    "context": "ui",
+    "source": "%s left. Still hosting. %s",
+    "target": "%s 已离开。房间仍开放。%s"
+  },
+  {
+    "context": "ui",
+    "source": "Connected to %s. Saying hello ...",
+    "target": "已连接 %s，正在与房主建立会话……"
+  },
+  {
+    "context": "ui",
+    "source": "Could not connect to %s. Is the host's game open and hosting?",
+    "target": "无法连接 %s。请确认对方已启动游戏并创建房间。"
+  },
+  {
+    "context": "ui",
+    "source": "Could not connect to %s",
+    "target": "无法连接 %s"
+  },
+  {
+    "context": "ui",
+    "source": "The host closed the game.",
+    "target": "房主已关闭游戏。"
+  },
+  {
+    "context": "ui",
+    "source": "Different game version (protocol %d, host has %d). Both players need the same build.",
+    "target": "游戏版本不同（本机协议版本 %d，房主为 %d）。双方需要使用相同的游戏构建。"
+  },
+  {
+    "context": "ui",
+    "source": "This is a one-against-one match and somebody is already playing the host. Ask them to switch to CO-OP.",
+    "target": "这是一对一对局，已有玩家与房主对战。可请房主切换到合作模式。"
+  },
+  {
+    "context": "ui",
+    "source": "%s joined. Pick a map and they will come with you.",
+    "target": "%s 已加入。选好地图后，对方会一起进入。"
+  },
+  {
+    "context": "ui",
+    "source": "%s is loading the map ...",
+    "target": "%s 正在加载地图……"
+  },
+  {
+    "context": "ui",
+    "source": "Hosting. %d player(s) with you. %s",
+    "target": "房间已开放，已有 %d 名玩家加入。%s"
+  },
+  {
+    "context": "ui",
+    "source": "The host sent a match this build cannot read.",
+    "target": "房主发来的对局无法在这个版本中读取。"
+  },
+  {
+    "context": "ui",
+    "source": "Joined %s. Waiting for them to pick a map ...",
+    "target": "已加入 %s 的房间，等待房主选择地图……"
+  },
+  {
+    "context": "ui",
+    "source": "Loading %s's map. Every army in this match has its player: you are watching ...",
+    "target": "正在加载 %s 的地图。各方均已有玩家，你将以观战者身份进入……"
+  },
+  {
+    "context": "ui",
+    "source": "Loading %s's map. VERSUS: you command RED against them ...",
+    "target": "正在加载 %s 的地图。对战模式下，你将指挥红军迎战房主……"
+  },
+  {
+    "context": "ui",
+    "source": "Loading %s's map ...",
+    "target": "正在加载 %s 的地图……"
+  },
+  {
+    "context": "ui",
+    "source": "Checking the map matches the host's ...",
+    "target": "正在核对地图是否与房主一致……"
+  },
+  {
+    "context": "ui",
+    "source": "Your map came out different from the host's (%s). Both players need the same build.",
+    "target": "生成的地图与房主不一致（%s）。双方需要使用相同的游戏构建。"
+  },
+  {
+    "context": "ui",
+    "source": "%s is in the match with you.",
+    "target": "%s 已进入本局。"
+  },
+  {
+    "context": "ui",
+    "source": "In the match. Your orders go to the host.",
+    "target": "已进入对局。你的指令将发送给房主。"
+  },
+  {
+    "context": "ui",
+    "source": "The host left the match. Waiting for the next one ...",
+    "target": "房主已离开本局，正在等待下一场……"
+  },
+  {
+    "context": "ui",
+    "source": "no router answered, UPnP may be off",
+    "target": "没有路由器响应，UPnP 可能已关闭"
+  },
+  {
+    "context": "ui",
+    "source": "the router refused (UPnP error %d)",
+    "target": "路由器拒绝了请求（UPnP 错误 %d）"
+  },
+  {
+    "context": "ui",
+    "source": "The macOS firewall blocks ALL incoming connections: System Settings > Network > Firewall > Options, turn off Block all incoming connections.",
+    "target": "macOS 防火墙目前阻止所有传入连接。可在「系统设置 > 网络 > 防火墙 > 选项」中查看「阻止所有传入连接」设置。"
+  },
+  {
+    "context": "ui",
+    "source": "The macOS firewall blocks this game: System Settings > Network > Firewall > Options, set it to Allow incoming connections.",
+    "target": "macOS 防火墙阻止了此游戏。可在「系统设置 > 网络 > 防火墙 > 选项」中允许本游戏接受传入连接。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: a closed door (--nettest-punch). Nobody gets in until LET PLAYER IN.",
+    "target": "互联网：连接受限（--nettest-punch）。按「允许玩家加入」后，对方才能进入。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: checking how players outside can reach you (a few seconds) ...",
+    "target": "互联网：正在检查外部玩家的连接方式，请稍候……"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router opened port %d, but another router or your provider's shared address (%s) is in front of it.",
+    "target": "互联网：路由器已开放端口 %d，但上游还有一层路由器或运营商的共享地址（%s）。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router opened port %d, but the test servers did not answer, so it is not confirmed from outside.",
+    "target": "互联网：路由器已开放端口 %d，但测试服务器没有响应，尚未从外网确认。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router did not open port %d, and the test servers did not answer over UDP. A firewall may be blocking the game. Forward UDP %d here, or use Tailscale.",
+    "target": "互联网：路由器未开放端口 %d，测试服务器也没有通过 UDP 响应。防火墙可能拦截了游戏。可将 UDP 端口 %d 转发到本机，也可使用 Tailscale。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: the test servers did not answer over UDP. A firewall may be blocking the game.",
+    "target": "互联网：测试服务器没有通过 UDP 响应，防火墙可能拦截了游戏。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router gives every connection its own port (symmetric NAT), so players outside will likely not get in. Use Tailscale, or forward UDP %d here.",
+    "target": "互联网：路由器为每个连接分配不同的端口（对称型 NAT），外部玩家可能无法加入。可使用 Tailscale，或将 UDP 端口 %d 转发到本机。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: players outside can join you directly. A test packet from a stranger got in.",
+    "target": "互联网：已收到外部测试数据包，外部玩家可以直接加入。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router says port %d is open, but a test packet from outside was kept out (the router's firewall, or your provider).",
+    "target": "互联网：路由器报告端口 %d 已开放，但外部测试数据包遭到拦截。原因可能是路由器防火墙或网络运营商的限制。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router opened port %d (not confirmed from outside).",
+    "target": "互联网：路由器已开放端口 %d，尚未从外网确认。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: your router did not open port %d (%s).",
+    "target": "互联网：路由器未开放端口 %d（%s）。"
+  },
+  {
+    "context": "ui",
+    "source": "Internet: players outside may not get straight in.",
+    "target": "互联网：外部玩家可能无法直接加入。"
+  },
+  {
+    "context": "ui",
+    "source": "If a player's CONNECT gets no answer, their screen gives them a RETURN CODE: paste it below and press LET PLAYER IN.",
+    "target": "如果玩家点「连接」后没有回应，对方屏幕上会显示回连码。将它粘贴在下方，再点「允许玩家加入」。"
+  },
+  {
+    "context": "ui",
+    "source": "Letting in %s, %d s. They keep their JOIN page open.",
+    "target": "正在允许 %s 加入，已等候 %d 秒。请对方保持加入页面打开。"
+  },
+  {
+    "context": "ui",
+    "source": "That is an invite code. Paste the RETURN CODE your player's screen shows (it starts RET).",
+    "target": "这是邀请码。请粘贴玩家屏幕上以 RET 开头的回连码。"
+  },
+  {
+    "context": "ui",
+    "source": "That is not a RETURN CODE. They look like RET-XXXXX-XXXXX.",
+    "target": "回连码格式不正确，应类似 RET-XXXXX-XXXXX。"
+  },
+  {
+    "context": "ui",
+    "source": "Press HOST first.",
+    "target": "请先点「创建房间」。"
+  },
+  {
+    "context": "ui",
+    "source": "Letting in %s. They keep their JOIN page open; it connects by itself.",
+    "target": "正在允许 %s 加入。请对方保持加入页面打开，游戏会自动连接。"
+  },
+  {
+    "context": "ui",
+    "source": "no network address found",
+    "target": "未找到网络地址"
+  },
+  {
+    "context": "ui",
+    "source": "30 FPS",
+    "target": "30 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "60 FPS",
+    "target": "60 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "90 FPS",
+    "target": "90 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "120 FPS",
+    "target": "120 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "144 FPS",
+    "target": "144 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "165 FPS",
+    "target": "165 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "240 FPS",
+    "target": "240 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "%+.1f fps against this row's previous value",
+    "target": "相比该行前一次测量，帧率变化 %+.1f 帧/秒"
+  },
+  {
+    "context": "ui",
+    "source": "%d changed · %d exposed · %s · %s%s%s   [%s closes · ` flips]",
+    "target": "%d 项已修改 · %d 项已显示 · %s · %s%s%s   [%s 关闭 · ` 切换]"
+  },
+  {
+    "context": "ui",
+    "source": "%d league matches counted  ·  generation %d  ·  the champion: %s",
+    "target": "已统计 %d 场联赛  ·  第 %d 代  ·  冠军：%s"
+  },
+  {
+    "context": "ui",
+    "source": "%d plate profiles copied to clipboard (and stdout)",
+    "target": "已将 %d 组效果参数复制到剪贴板，并输出到控制台"
+  },
+  {
+    "context": "ui",
+    "source": "%d rows · %d changed · your force %s · extra lorries %s",
+    "target": "%d 行 · 已修改 %d 行 · 你的部队 %s · 额外卡车 %s"
+  },
+  {
+    "context": "ui",
+    "source": "%s copied to clipboard (and stdout)",
+    "target": "%s 已复制到剪贴板，并输出到控制台"
+  },
+  {
+    "context": "ui",
+    "source": "%s · %d applied%s",
+    "target": "%s · 已应用 %d 项%s"
+  },
+  {
+    "context": "ui",
+    "source": "A slot pinned to what is on screen · ` flips against it",
+    "target": "A 槽已固定为当前画面 · 按 ` 对比"
+  },
+  {
+    "context": "ui",
+    "source": "DEFAULT is the source and cannot be deleted",
+    "target": "默认值来自游戏代码，不能删除"
+  },
+  {
+    "context": "ui",
+    "source": "DEFAULT · the values in the source",
+    "target": "默认值 · 游戏代码中的数值"
+  },
+  {
+    "context": "ui",
+    "source": "HIDE",
+    "target": "隐藏"
+  },
+  {
+    "context": "ui",
+    "source": "He is off the line while he flies. Stand him down to get ",
+    "target": "操控无人机时，他会离开队列。让他结束操作即可恢复 "
+  },
+  {
+    "context": "ui",
+    "source": "He will take the nearest cover, sit down and fly one in. ",
+    "target": "他会就近找掩体坐下，操控无人机飞过来。 "
+  },
+  {
+    "context": "ui",
+    "source": "LOOP",
+    "target": "循环"
+  },
+  {
+    "context": "ui",
+    "source": "MEASURE off after %ds idle · the cap is back on",
+    "target": "闲置 %d 秒后已停止测量 · 已恢复帧率上限"
+  },
+  {
+    "context": "ui",
+    "source": "ON THE SCREEN NOW:  ",
+    "target": "当前画面：  "
+  },
+  {
+    "context": "ui",
+    "source": "PICK",
+    "target": "拾取"
+  },
+  {
+    "context": "ui",
+    "source": "PICK: click anything on the screen",
+    "target": "拾取：点击屏幕上的项目"
+  },
+  {
+    "context": "ui",
+    "source": "PICK: no part of the UI under that point",
+    "target": "拾取：该位置没有界面元素"
+  },
+  {
+    "context": "ui",
+    "source": "PICK: nothing on the panel drew that (%s)",
+    "target": "拾取：面板没有在此处绘制内容（%s）"
+  },
+  {
+    "context": "ui",
+    "source": "PIN A",
+    "target": "固定到 A 槽"
+  },
+  {
+    "context": "ui",
+    "source": "PLATES",
+    "target": "效果卡"
+  },
+  {
+    "context": "ui",
+    "source": "RTS · BALANCE",
+    "target": "即时战略 · 平衡性"
+  },
+  {
+    "context": "ui",
+    "source": "This test build has been withdrawn.",
+    "target": "此测试构建已撤回。"
+  },
+  {
+    "context": "ui",
+    "source": "a %s's note in a network game",
+    "target": "联机对局中一名%s的记录"
+  },
+  {
+    "context": "ui",
+    "source": "back to the A slot  ·  or double-click the row",
+    "target": "恢复 A 槽的值  ·  也可双击此行"
+  },
+  {
+    "context": "ui",
+    "source": "back to the code's own values · A slot reset with it",
+    "target": "恢复代码中的数值，同时重置 A 槽"
+  },
+  {
+    "context": "ui",
+    "source": "back to what the code does",
+    "target": "恢复游戏原有行为"
+  },
+  {
+    "context": "ui",
+    "source": "breach after breach on every building type, each run recorded, the close fight's dials on its page",
+    "target": "逐一测试各类建筑的突入和近战过程，并记录每次结果"
+  },
+  {
+    "context": "ui",
+    "source": "changed",
+    "target": "已修改"
+  },
+  {
+    "context": "ui",
+    "source": "compare against what is on screen from now on",
+    "target": "此后以当前画面为对照"
+  },
+  {
+    "context": "ui",
+    "source": "copied to clipboard · also %s   (⇧EXPORT dumps everything)",
+    "target": "已复制到剪贴板，同时保存到 %s   （按住 Shift 导出全部）"
+  },
+  {
+    "context": "ui",
+    "source": "could not read ",
+    "target": "无法读取 "
+  },
+  {
+    "context": "ui",
+    "source": "could not write ",
+    "target": "无法写入 "
+  },
+  {
+    "context": "ui",
+    "source": "deleted \"%s\"",
+    "target": "已删除“%s”"
+  },
+  {
+    "context": "ui",
+    "source": "exported to the clipboard and %s",
+    "target": "已导出到剪贴板和 %s"
+  },
+  {
+    "context": "ui",
+    "source": "filter…",
+    "target": "筛选…"
+  },
+  {
+    "context": "ui",
+    "source": "fold the plate cards away, so the settings get the whole panel",
+    "target": "收起效果卡，让设置占满面板"
+  },
+  {
+    "context": "ui",
+    "source": "give it a name first — DEFAULT cannot be overwritten",
+    "target": "请先输入名称。默认值不能覆盖"
+  },
+  {
+    "context": "ui",
+    "source": "keep firing, so a slider drag is an animation",
+    "target": "循环播放，以便拖动滑块时观察连续动画"
+  },
+  {
+    "context": "ui",
+    "source": "lift the fps cap and price each row you change",
+    "target": "解除帧率限制，并测量每项改动的开销"
+  },
+  {
+    "context": "ui",
+    "source": "name…",
+    "target": "名称…"
+  },
+  {
+    "context": "ui",
+    "source": "no measurable change (under %.1f fps)",
+    "target": "没有可测出的变化（低于 %.1f 帧/秒）"
+  },
+  {
+    "context": "ui",
+    "source": "no plate pinned — click a card first, or COPY ALL",
+    "target": "尚未固定效果卡 · 先点一张卡片，或选择「全部复制」"
+  },
+  {
+    "context": "ui",
+    "source": "no plate pinned — every kind draws its own bag, shuffled",
+    "target": "尚未固定效果卡 · 每种效果会按各自的随机顺序显示"
+  },
+  {
+    "context": "ui",
+    "source": "one of the selected tier, at the camera",
+    "target": "在镜头位置播放一个所选等级的效果"
+  },
+  {
+    "context": "ui",
+    "source": "press any key to quit",
+    "target": "按任意键退出"
+  },
+  {
+    "context": "ui",
+    "source": "saved %d colours as \"%s\" · the game's own: python3 tools/bake_ui_look.py \"%s\"",
+    "target": "已保存 %d 种颜色为“%s” · 写入游戏时使用：python3 tools/bake_ui_look.py \"%s\""
+  },
+  {
+    "context": "ui",
+    "source": "saved %d rows as \"%s\"",
+    "target": "已将 %d 行保存为“%s”"
+  },
+  {
+    "context": "ui",
+    "source": "show the A slot  ·  or hold `",
+    "target": "显示 A 槽  ·  也可按住 `"
+  },
+  {
+    "context": "ui",
+    "source": "the colour, its alpha in the picker too",
+    "target": "取色器中也可调整该颜色的透明度"
+  },
+  {
+    "context": "ui",
+    "source": "then click anything on the screen: the panel opens the part that drew it",
+    "target": "然后点击屏幕上的任意项目，面板会打开绘制它的那一部分"
+  },
+  {
+    "context": "ui",
+    "source": "transparency: 0 clear, 1 solid",
+    "target": "透明度：0 完全透明，1 完全不透明"
+  },
+  {
+    "context": "ui",
+    "source": "↑↓ choose     ←→ buy / sell     TAB next squad     ",
+    "target": "↑↓ 选择     ←→ 购买／出售     Tab 下一小队     "
+  },
+  {
+    "context": "ui",
+    "source": "↑↓ choose     ←→ one     SHIFT+←→ ten     TAB defence / attack",
+    "target": "↑↓ 选择     ←→ 调整 1     Shift+←→ 调整 10     Tab 切换防守／进攻"
+  },
+  {
+    "context": "ui",
+    "source": "↑↓ choose     ←→ one     SHIFT+←→ ten     TAB side",
+    "target": "↑↓ 选择     ←→ 调整 1     Shift+←→ 调整 10     Tab 切换阵营"
+  },
+  {
+    "context": "ui",
+    "source": "▶ SHOWING A (baseline) — release ` or click A/B to return",
+    "target": "▶ 当前显示 A（基准）· 松开 ` 或点击 A/B 返回"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "lang": "zh_CN",
+  "entries": [
+    { "context": "tester-menu/main", "source": "SINGLE PLAYER", "id": "_open_single", "target": "单人游戏" },
+    { "context": "tester-menu/main", "source": "MULTIPLAYER", "id": "_on_multiplayer", "target": null },
+    { "context": "tester-menu/main", "source": "REPLAYS", "id": "_open_replays", "target": "回放" },
+    { "context": "tester-menu/main", "source": "OPTIONS", "id": "_open_options", "target": "设置" },
+    { "context": "tester-menu/main", "source": "CREDITS", "id": "_open_credits", "target": null },
+    { "context": "tester-menu/main", "source": "QUIT", "id": "_on_quit", "target": "退出" }
+  ]
+}

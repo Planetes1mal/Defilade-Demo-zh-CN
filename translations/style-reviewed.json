@@ -1,0 +1,622 @@
+[
+  {
+    "context": "ui",
+    "source": "OPTIONS",
+    "target": "设置"
+  },
+  {
+    "context": "ui",
+    "source": "SKIRMISH RTS",
+    "target": "RTS 遭遇战"
+  },
+  {
+    "context": "script",
+    "source": "SKIRMISH RTS",
+    "target": "RTS 遭遇战"
+  },
+  {
+    "context": "ui",
+    "source": "no games found on this network yet …",
+    "target": "在当前网络中还没找到对局…"
+  },
+  {
+    "context": "ui",
+    "source": "No replays yet. RECORD REPLAYS is off in OPTIONS, so no match is kept.",
+    "target": "暂无回放。你可以在“设置”里开启“录制回放”，保存之后的对局。"
+  },
+  {
+    "context": "ui",
+    "source": "RECORD REPLAYS is off in OPTIONS: these are kept, no new match is. Press one to watch it.",
+    "target": "“设置”里的“录制回放”已关闭。已有回放会保留，新对局不会录制。点击任意回放即可观看。"
+  },
+  {
+    "context": "script",
+    "source": "Reports are off in OPTIONS, so your notes stay on this computer for now.",
+    "target": "“设置”里的反馈功能已关闭，你的备注暂时只保存在这台电脑上。"
+  },
+  {
+    "context": "ui",
+    "source": "report saved (reports are off in OPTIONS)",
+    "target": "反馈已保存在本机（“设置”里的反馈功能已关闭）"
+  },
+  {
+    "context": "ui",
+    "source": "press L in the match to send a note about a moment",
+    "target": "对局中按 L，可就当前情况发送反馈"
+  },
+  {
+    "context": "ui",
+    "source": "press M in a match to mark a moment for it",
+    "target": "对局中按 M，可标记当时的情况"
+  },
+  {
+    "context": "ui",
+    "source": "The AI plays both sides.",
+    "target": "双方均由 AI 控制。"
+  },
+  {
+    "context": "ui",
+    "source": "Hold more flags than the enemy. His tickets run down.",
+    "target": "控制的旗点比敌方多，敌方兵力点数就会不断减少。"
+  },
+  {
+    "context": "script",
+    "source": "CAPTURE POINTS",
+    "target": "据点"
+  },
+  {
+    "context": "ui",
+    "source": "HOLD THE CAPTURE POINTS",
+    "target": "守住据点"
+  },
+  {
+    "context": "ui",
+    "source": "setting up the capture points",
+    "target": "正在布置据点"
+  },
+  {
+    "context": "ui",
+    "source": "TRAIN MEDEVAC",
+    "target": "训练担架组"
+  },
+  {
+    "context": "script",
+    "source": "Get your men out of the house",
+    "target": "把士兵撤出房屋"
+  },
+  {
+    "context": "script",
+    "source": "Your men are going in",
+    "target": "士兵正在进屋"
+  },
+  {
+    "context": "script",
+    "source": "Keep them clear of the house",
+    "target": "别让士兵靠近房屋"
+  },
+  {
+    "context": "script",
+    "source": "The squad's card",
+    "target": "查看单位卡"
+  },
+  {
+    "context": "script",
+    "source": "Watch the lorry bring its load in",
+    "target": "看看卡车怎么把补给运进来"
+  },
+  {
+    "context": "script",
+    "source": "The rifle squad is training",
+    "target": "正在训练步枪班"
+  },
+  {
+    "context": "script",
+    "source": "Stand your men by the crate until it is yours",
+    "target": "让士兵守在补给箱旁，直到拿到补给"
+  },
+  {
+    "context": "script",
+    "source": "Your men are digging it in",
+    "target": "士兵正在修筑前进基地"
+  },
+  {
+    "context": "script",
+    "source": "That is the basics",
+    "target": "基础操作到这里就讲完了"
+  },
+  {
+    "context": "script",
+    "source": "They've taken it back. Doesn't matter today.",
+    "target": "他们又把那里夺回去了。这次不用管。"
+  },
+  {
+    "context": "script",
+    "source": "He's awake now. Stay sharp.",
+    "target": "敌方将军现在要出手了。打起精神。"
+  },
+  {
+    "context": "script",
+    "source": "That's a medic. Give him a minute and that man is back in the fight.",
+    "target": "那是医疗兵。等他处理一下，伤员很快就能归队。"
+  },
+  {
+    "context": "script",
+    "source": "He's had enough. That's a prisoner. He walks himself back to your nearest base with his hands up. Watch what happens when he gets there.",
+    "target": "他撑不住，投降了。俘虏会自己举着双手，走到你最近的基地。看看他到了以后会怎样。"
+  },
+  {
+    "context": "script",
+    "source": "You lost a man. It happens. Look after the rest.",
+    "target": "少了一个兵。打仗难免有伤亡，照顾好剩下的人。"
+  },
+  {
+    "context": "script",
+    "source": "Listen up. That platoon down there is yours now. Do what I tell you, when I tell you, and you will bring most of them back.",
+    "target": "听好了。下面那个排现在由你指挥。听我指挥，该动的时候就动，你就能把大多数人带回来。"
+  },
+  {
+    "context": "script",
+    "source": "First, learn to look. W, A, S, D move the camera. Hold down the middle mouse button and drag to move it a lot faster. Scroll to zoom. Q and E turn it. Take a look around.",
+    "target": "先学会观察。用 W、A、S、D 移动视角，按住鼠标中键拖动会更快。用滚轮缩放，按 Q 和 E 旋转。看看四周。"
+  },
+  {
+    "context": "script",
+    "source": "Good. Most of this job is seeing them before they see you.",
+    "target": "很好。这活儿有一大半，就是抢在敌人发现你之前先发现他们。"
+  },
+  {
+    "context": "script",
+    "source": "One click takes the whole squad. They're listed up here in the corner. That's their card, bottom left. Every man, his wounds, how much ammo he has left.",
+    "target": "点一下就能选中全班。班里的士兵列在上方角落里。左下角是单位卡，每个人的伤情、还剩多少弹药，都能在那里看到。"
+  },
+  {
+    "context": "script",
+    "source": "They're pinning you and going round your flank. One group fires, the other moves. That's an assault.",
+    "target": "敌人一组开火压制你，另一组绕向侧翼。这就是突击。"
+  },
+  {
+    "context": "script",
+    "source": "Clearing rooms is slow, and it's dirty. Don't rush them.",
+    "target": "一间间清理房间是苦活，急不来。别催他们。"
+  },
+  {
+    "context": "script",
+    "source": "They'll want it back. Select your men, right-click the house, and pick garrison.",
+    "target": "敌军肯定还想夺回这栋房子。选中士兵，右键点击房子，再选“进驻”。"
+  },
+  {
+    "context": "script",
+    "source": "They take the windows and doors themselves.",
+    "target": "他们会自己守到门窗边。"
+  },
+  {
+    "context": "script",
+    "source": "They got the truck, not the men. Rockets ready.",
+    "target": "车被打中了，人没事。火箭筒已经准备好。"
+  },
+  {
+    "context": "script",
+    "source": "Your rocket team is down. Another one is on its way.",
+    "target": "反坦克小组倒下了，另一组正在赶来。"
+  },
+  {
+    "context": "script",
+    "source": "A wounded man isn't dead yet. Cover him, and his mates will drag him back.",
+    "target": "受伤的人还有救。掩护他，他的战友会把他拖回去。"
+  },
+  {
+    "context": "script",
+    "source": "See the flag? That's a capture point. Put men on it with no enemy near and it's yours.",
+    "target": "看见那面旗了吗？那就是据点。附近没有敌人时，让你的兵站到旗子旁，就能占下来。"
+  },
+  {
+    "context": "script",
+    "source": "Point taken. Every point you hold sends you more men. They show up here, next to your manpower.",
+    "target": "据点拿下了。守住的据点越多，补充的兵员就越多。看这里，就在人力数值旁边。"
+  },
+  {
+    "context": "script",
+    "source": "Now you need more men. Open the base tab and pick the barracks. Put it on the green ground next to your HQ.",
+    "target": "现在得补充兵力。打开“基地”标签页，选“兵营”，放在指挥部旁边的绿色地面上。"
+  },
+  {
+    "context": "script",
+    "source": "Barracks is up. Open the infantry tab and train a rifle squad.",
+    "target": "兵营建好了。打开“步兵”标签页，训练一个步枪班。"
+  },
+  {
+    "context": "script",
+    "source": "That costs supply, and it costs men. This is your manpower. Every soldier you train comes out of it, and it refills slowly. Hold more ground and it refills faster.",
+    "target": "训练要花补给，也要花人力。看这里，这是你能调动的人力。每训练一名士兵，就扣掉一点。人力会慢慢恢复，控制的地盘越多，恢复得就越快。"
+  },
+  {
+    "context": "script",
+    "source": "While they get their boots on. You never buy ammunition. Your men carry their own, and when they run low they walk back to a base and refill from its crates. The lorries keep the crates full.",
+    "target": "趁新兵还在准备，说说弹药。弹药不用买，士兵随身带着。快用完时，他们会回基地从补给箱拿。卡车会不断给补给箱补货。"
+  },
+  {
+    "context": "script",
+    "source": "Leave auto re-arm on and they'll handle it themselves.",
+    "target": "保持“自动补弹”开启，士兵就会自行补充弹药。"
+  },
+  {
+    "context": "script",
+    "source": "Your HQ is far behind now. Time for a forward base. Base tab, forward base, and put it down here, where your men are.",
+    "target": "指挥部已经远在后方，该建前进基地了。打开“基地”标签页，选“前进基地”，就在你的士兵所在的位置建。"
+  },
+  {
+    "context": "script",
+    "source": "The closer a base is to the fighting, the more each load is worth. And the easier it is to lose. Never leave one empty. With your men inside, nobody takes it.",
+    "target": "基地离战场越近，卡车每趟带来的补给就越多，基地也越容易丢。别让基地空着。只要你的兵还在里面，敌人就占不了。"
+  },
+  {
+    "context": "script",
+    "source": "It digs its own trench back to your base, and runners carry ammunition down to it. HQ, forward base, outpost. That's your supply line. Don't let it break.",
+    "target": "前哨站会挖一条通往基地的战壕，士兵会沿壕沟把弹药运来。指挥部、前进基地、前哨站，就是你的补给线。别让它断了。"
+  },
+  {
+    "context": "script",
+    "source": "Now make it hard for them. Defences tab. Draw a trench across the way they'll come. A trench costs nothing but digging.",
+    "target": "现在给敌人添点麻烦。打开“防御”标签页，在他们的来路上横着画一道战壕。战壕只要派人挖，不花补给。"
+  },
+  {
+    "context": "script",
+    "source": "And a machine gun to cover it. Put it down and send a crew to it.",
+    "target": "再架一挺机枪，掩护战壕。摆好位置，派一组人去操作。"
+  },
+  {
+    "context": "script",
+    "source": "Last thing. Click your forward base and buy an ammo truck. It drives ammunition out to your men and your guns, so they don't have to walk back for it.",
+    "target": "最后一件事。点击前进基地，买辆弹药车。它会把弹药送到前线，士兵和炮组就不用回基地取了。"
+  },
+  {
+    "context": "script",
+    "source": "The enemy general has been sitting on his hands this whole time. Keep playing and he'll wake up. Or start a skirmish of your own. Good luck.",
+    "target": "敌方将军到现在一直按兵不动。再打下去他就会出手。你也可以自己开一场遭遇战。祝你好运。"
+  },
+  {
+    "context": "script",
+    "source": "That was a lorry. Buy another at the base when you can.",
+    "target": "刚才损失了一辆补给卡车。有机会就在基地再买一辆。"
+  },
+  {
+    "context": "script",
+    "source": "AFFIRMATIVE",
+    "target": "是"
+  },
+  {
+    "context": "script",
+    "source": "NEGATIVE",
+    "target": "办不到"
+  },
+  {
+    "context": "script",
+    "source": "HELICOPTER",
+    "target": "直升机"
+  },
+  {
+    "context": "script",
+    "source": "CALL A MEDIC",
+    "target": "快叫医疗兵"
+  },
+  {
+    "context": "script",
+    "source": "I NEED A MEDIC",
+    "target": "快来个医疗兵"
+  },
+  {
+    "context": "script",
+    "source": "MEDIC IS HERE",
+    "target": "医疗兵到了"
+  },
+  {
+    "context": "script",
+    "source": "NEED MEDIC",
+    "target": "来个医疗兵"
+  },
+  {
+    "context": "script",
+    "source": "AREA SECURED",
+    "target": "已控制这片区域"
+  },
+  {
+    "context": "script",
+    "source": "AWAITING DIRECTIVE",
+    "target": "等候指示"
+  },
+  {
+    "context": "script",
+    "source": "GOOD HUNTING",
+    "target": "祝你旗开得胜"
+  },
+  {
+    "context": "script",
+    "source": "I CANNOT MOVE THERE",
+    "target": "那边过不去"
+  },
+  {
+    "context": "script",
+    "source": "I NEED A REPAIR",
+    "target": "我这边得修一下"
+  },
+  {
+    "context": "script",
+    "source": "I NEED REPAIRS",
+    "target": "我这边需要维修"
+  },
+  {
+    "context": "script",
+    "source": "I NEED SUPPORT A S A P",
+    "target": "急需支援，越快越好"
+  },
+  {
+    "context": "script",
+    "source": "GOING SILENT",
+    "target": "转入无线电静默"
+  },
+  {
+    "context": "script",
+    "source": "HOLD YOUR FIRE",
+    "target": "先别开火"
+  },
+  {
+    "context": "script",
+    "source": "HOLDING POSITION",
+    "target": "守在原地"
+  },
+  {
+    "context": "script",
+    "source": "GET TO COVER",
+    "target": "快找掩体"
+  },
+  {
+    "context": "script",
+    "source": "ENEMY NEUTRALIZED",
+    "target": "敌方威胁已解除"
+  },
+  {
+    "context": "script",
+    "source": "I DONT LIKE THIS",
+    "target": "这情况不妙"
+  },
+  {
+    "context": "script",
+    "source": "HERE TO SERVE",
+    "target": "听候差遣"
+  },
+  {
+    "context": "script",
+    "source": "FALL BACK FALL BACK",
+    "target": "撤！快撤！"
+  },
+  {
+    "context": "script",
+    "source": "ENEMIES ON YOUR LEFT",
+    "target": "左侧有敌人"
+  },
+  {
+    "context": "script",
+    "source": "ENEMIES ON YOUR RIGHT",
+    "target": "右侧有敌人"
+  },
+  {
+    "context": "script",
+    "source": "GET HIM A BANDAGE",
+    "target": "快拿绷带来"
+  },
+  {
+    "context": "script",
+    "source": "ILL LOOK OVER HERE",
+    "target": "我去看看这边"
+  },
+  {
+    "context": "script",
+    "source": "EASY",
+    "target": "小菜一碟"
+  },
+  {
+    "context": "script",
+    "source": "GET OUT",
+    "target": "快撤出去"
+  },
+  {
+    "context": "script",
+    "source": "I NEED ASSISTANCE",
+    "target": "请求支援"
+  },
+  {
+    "context": "script",
+    "source": "I NEED MORE",
+    "target": "弹药不够了"
+  },
+  {
+    "context": "script",
+    "source": "IM COMING FOR YOU",
+    "target": "撑住，我这就来"
+  },
+  {
+    "context": "script",
+    "source": "IM ON FIRE",
+    "target": "起火了"
+  },
+  {
+    "context": "script",
+    "source": "IM UNDER FIRE",
+    "target": "敌人在朝我开火"
+  },
+  {
+    "context": "script",
+    "source": "IM WITH YOU",
+    "target": "我来帮你"
+  },
+  {
+    "context": "script",
+    "source": "LIFTING",
+    "target": "（用力抬）"
+  },
+  {
+    "context": "script",
+    "source": "LOUD AND CLEAR",
+    "target": "听得很清楚"
+  },
+  {
+    "context": "script",
+    "source": "OFFICER",
+    "target": "长官"
+  },
+  {
+    "context": "script",
+    "source": "ORDERS SIR?",
+    "target": "长官，有什么吩咐？"
+  },
+  {
+    "context": "script",
+    "source": "PICK THEM UP",
+    "target": "把他们抬起来"
+  },
+  {
+    "context": "script",
+    "source": "READY COMMANDER",
+    "target": "准备好了，指挥官"
+  },
+  {
+    "context": "script",
+    "source": "RIGHT AWAY SIR",
+    "target": "马上办，长官"
+  },
+  {
+    "context": "script",
+    "source": "SECTOR IS SECURED",
+    "target": "已控制该区域"
+  },
+  {
+    "context": "script",
+    "source": "SECURE THE SITE",
+    "target": "控制目标区域"
+  },
+  {
+    "context": "script",
+    "source": "SIR YES SIR",
+    "target": "是，长官！"
+  },
+  {
+    "context": "script",
+    "source": "WERE UNDER FIRE",
+    "target": "敌人在朝我们开火"
+  },
+  {
+    "context": "script",
+    "source": "YES SIR",
+    "target": "是，长官"
+  },
+  {
+    "context": "ui",
+    "source": "Every man you buy also takes one from your manpower, MEN at the top of the console, and a vehicle takes its whole crew. It refills by itself, slowly, whatever your supply; bases do not raise it, and most of your men come from the capture points. Out of men, a card says NO MEN and how long until you have them. A tank crew that gets out of a wreck alive comes back into it.",
+    "target": "界面顶部的“人员”显示可用人力。每招募一名士兵消耗 1 点，购买一辆载具则按全部乘员数扣除。人力会缓慢恢复，补给多少和基地多少都不影响，主要补充来源是据点。人力耗尽时，单位卡会显示“人手不足”和等待时间。从被击毁的坦克里逃出来的乘员会重新计入可用人力。"
+  },
+  {
+    "context": "script",
+    "source": "What you have to spend: supply, men and the capture points.",
+    "target": "显示可用补给、兵员和已控制的据点。"
+  },
+  {
+    "context": "script",
+    "source": "Your manpower. Every man you buy takes one, a vehicle its crew. It fills back up by itself, faster for each capture point you hold.",
+    "target": "显示可用人力。每招募一名士兵消耗 1 点，购买载具则按乘员数扣除。人力会自行恢复，控制的据点越多，恢复越快。"
+  },
+  {
+    "context": "script",
+    "source": "the frame rate in full",
+    "target": "显示详细的帧率和性能数据"
+  },
+  {
+    "context": "script",
+    "source": "A, B and C on the map. Stand men on one with none of the enemy there to take it. Each one you hold adds {pts} men a minute.",
+    "target": "地图上的 A、B、C 是据点。附近没有敌军时，把士兵派过去就能占领。每守住一个据点，每分钟可补充 {pts} 名兵员。"
+  },
+  {
+    "context": "script",
+    "source": "Top left is its price in supply and the men it takes. A ring is one training, x3 is three waiting. Greyed out, the reason shows under the pointer.",
+    "target": "左上角显示训练所需的补给和人力。圆环表示有一个单位在训练，x3 表示有三个在排队。卡片变灰时，把鼠标移上去就能看到原因。"
+  },
+  {
+    "context": "script",
+    "source": "Puts your buildings up faster than men do and digs trenches far quicker. Paint a line with it held, or right-click a site to send it.",
+    "target": "挖掘机盖建筑、挖战壕都比士兵快得多。选中它后画线开挖，也可以右键点击工地派它过去。"
+  },
+  {
+    "context": "script",
+    "source": "What the men or the vehicle you have selected can be told. What is so now is gold.",
+    "target": "这里列出所选士兵或载具能执行的命令，金色表示当前生效的命令。"
+  },
+  {
+    "context": "script",
+    "source": "The squad you have selected: every man by fire team, the squad's ammunition, and what it can be told. What is so now is gold.",
+    "target": "这里显示所选步兵班的各火力组成员、全班弹药和可执行的命令。金色表示当前生效的命令。"
+  },
+  {
+    "context": "script",
+    "source": "How the money works: supply, lorries, towns, manpower, bases and ammunition.",
+    "target": "了解补给、卡车、城镇、人力、基地和弹药怎样运转。"
+  },
+  {
+    "context": "script",
+    "source": "Get on the vehicle, or fight from behind it.",
+    "target": "可以登车，也可以借车身掩护作战。"
+  },
+  {
+    "context": "ui",
+    "source": "Men are a resource too, every unit costs supply and men, the pool refills slowly and every flag you hold adds more, so keep your guys alive.",
+    "target": "人力也有限。每个单位都要消耗补给和人力。人力恢复得慢，多守一个据点就能多补充一些。尽量让你的士兵活下来。"
+  },
+  {
+    "context": "ui",
+    "source": "In CONQUEST both sides start with 150 tickets, hold more flags than the enemy and his tickets start bleeding away.",
+    "target": "在“征服”模式中，双方开局各有 150 点兵力。控制的旗点比敌方多，敌方兵力点数就会不断减少。"
+  },
+  {
+    "context": "ui",
+    "source": "Build a medic tent, click it and press TRAIN MEDEVAC, stretcher bearers will run out and carry your wounded back, select the tent and right click the ground to set where they pick them up.",
+    "target": "建好医疗帐篷后，点击帐篷，再选“训练担架组”。担架兵会出发把伤员抬回来。选中帐篷并右键点击地面，就能指定伤员接运点。"
+  },
+  {
+    "context": "ui",
+    "source": "A FOB or an ammo truck destroyed with ammo inside goes up with everything in it, rockets light off and hot rounds skip in every direction, so think twice about where you park your men.",
+    "target": "前进基地或弹药车里装有弹药时，一旦被击毁就会引发殉爆，火箭弹和子弹会向四周飞散。安排士兵站位时要留意。"
+  },
+  {
+    "context": "ui",
+    "source": "A man hit badly goes down but is not dead yet, he calls for a medic and crawls to cover if he can, his mates put down covering fire, sometimes smoke, drag him back and patch him up.",
+    "target": "士兵重伤倒地后还有救。他会呼叫医疗兵，能动就爬向掩体。战友会开火掩护，有时也会放烟，再把他拖回来包扎。"
+  },
+  {
+    "context": "script",
+    "source": "COVERING!",
+    "target": "我掩护！"
+  },
+  {
+    "context": "script",
+    "source": "RELOADING!",
+    "target": "我在换弹！"
+  },
+  {
+    "context": "script",
+    "source": "FRAG OUT!",
+    "target": "手雷扔出去了！"
+  },
+  {
+    "context": "script",
+    "source": "SMOKE OUT!",
+    "target": "放烟了！"
+  },
+  {
+    "context": "script",
+    "source": "INCOMING!",
+    "target": "小心！打过来了！"
+  },
+  {
+    "context": "script",
+    "source": "NO MORE! I'M DONE!",
+    "target": "够了！我投降！"
+  }
+]

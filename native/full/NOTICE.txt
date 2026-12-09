@@ -1,0 +1,13 @@
+Defilade Demo 简体中文补丁
+
+基线译文、字幕和样板来自 Defilade_zh by Minidoracat（v0.2.4）。
+项目主页 https://github.com/Minidoracat/Defilade_zh
+基线版本 https://github.com/Minidoracat/Defilade_zh/releases/tag/v0.2.4
+基线译文及其改编采用 CC BY 4.0 许可，副本位于 licenses/TRANSLATIONS-CC-BY-4.0.txt。
+
+本补丁复核和补译部分简体中文，保留首轮主菜单用词。主菜单按按钮回调和原文核对，其他界面使用上游的原文与上下文。译文和样板统一保存在 messages_zh_CN.json。
+
+社区组件代码采用 MIT 许可。Noto Sans SC 和 ICU 断行资料的许可见 licenses 目录。
+
+本项目新增的安装器和补丁代码也采用 MIT 许可。两份 MIT 声明均保存在 licenses/COMPONENT-MIT.txt。
+游戏与原文归各自权利人所有。本项目是玩家制作的非官方简体中文补丁。

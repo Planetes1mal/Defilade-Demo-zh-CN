@@ -1,0 +1,28 @@
+name: 构建 Windows 安装包
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: 构建安装器和更新包
+        shell: pwsh
+        run: ./scripts/Build-Release.ps1
+      - name: 验证更新下载和校验
+        shell: pwsh
+        run: ./installer/test/TestFeed.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Defilade-Demo-ZH
+          if-no-files-found: error
+          path: |
+            build/release/Defilade-Demo-ZH.exe
+            build/release/payload.zip
+            build/release/SHA256SUMS.txt

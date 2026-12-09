@@ -1,0 +1,717 @@
+[
+  {
+    "context": "script",
+    "source": " BRIDGE",
+    "target": " 大桥"
+  },
+  {
+    "context": "script",
+    "source": " PASS",
+    "target": " 山口"
+  },
+  {
+    "context": "script",
+    "source": " HILL",
+    "target": " 高地"
+  },
+  {
+    "context": "script",
+    "source": " HAMLET",
+    "target": " 村落"
+  },
+  {
+    "context": "script",
+    "source": "CITY ",
+    "target": "城区 "
+  },
+  {
+    "context": "script",
+    "source": "CITY SQUARE",
+    "target": "城市广场"
+  },
+  {
+    "context": "script",
+    "source": " %s(%d,%d)%.2f",
+    "target": " %s(%d,%d)%.2f"
+  },
+  {
+    "context": "script",
+    "source": "CLIFF",
+    "target": "悬崖"
+  },
+  {
+    "context": "script",
+    "source": "DEEP",
+    "target": "深水"
+  },
+  {
+    "context": "script",
+    "source": "RIVER",
+    "target": "河流"
+  },
+  {
+    "context": "script",
+    "source": "STEEP",
+    "target": "陡坡"
+  },
+  {
+    "context": "script",
+    "source": "WATER",
+    "target": "水域"
+  },
+  {
+    "context": "script",
+    "source": "no map",
+    "target": "无地图"
+  },
+  {
+    "context": "script",
+    "source": "%d / %d XP",
+    "target": "%d / %d 经验值"
+  },
+  {
+    "context": "script",
+    "source": "%d XP",
+    "target": "%d 经验值"
+  },
+  {
+    "context": "script",
+    "source": "HELICOPTER",
+    "target": "直升机"
+  },
+  {
+    "context": "script",
+    "source": "EXCAVATOR",
+    "target": "挖掘机"
+  },
+  {
+    "context": "script",
+    "source": "RECON",
+    "target": "侦察"
+  },
+  {
+    "context": "script",
+    "source": "ARTILLERY",
+    "target": "炮兵"
+  },
+  {
+    "context": "script",
+    "source": "RIFLES",
+    "target": "步兵"
+  },
+  {
+    "context": "script",
+    "source": "called off",
+    "target": "已取消"
+  },
+  {
+    "context": "script",
+    "source": "no contact",
+    "target": "未发现目标"
+  },
+  {
+    "context": "script",
+    "source": "build up",
+    "target": "积蓄力量"
+  },
+  {
+    "context": "script",
+    "source": "look first",
+    "target": "先行侦察"
+  },
+  {
+    "context": "script",
+    "source": "too few",
+    "target": "数量不足"
+  },
+  {
+    "context": "script",
+    "source": "waiting for its ",
+    "target": "正在等待 "
+  },
+  {
+    "context": "script",
+    "source": "estimate",
+    "target": "估计"
+  },
+  {
+    "context": "script",
+    "source": "nothing to choose from",
+    "target": "没有可选项"
+  },
+  {
+    "context": "script",
+    "source": "effort",
+    "target": "投入"
+  },
+  {
+    "context": "script",
+    "source": "weighed",
+    "target": "已评估"
+  },
+  {
+    "context": "script",
+    "source": "money",
+    "target": "资金"
+  },
+  {
+    "context": "script",
+    "source": "spades",
+    "target": "工兵铲"
+  },
+  {
+    "context": "script",
+    "source": "PROBE",
+    "target": "试探"
+  },
+  {
+    "context": "script",
+    "source": "RAID",
+    "target": "突袭"
+  },
+  {
+    "context": "script",
+    "source": "AIRBORNE",
+    "target": "空降"
+  },
+  {
+    "context": "script",
+    "source": "COMBINED",
+    "target": "协同"
+  },
+  {
+    "context": "script",
+    "source": "MASKED",
+    "target": "受遮挡"
+  },
+  {
+    "context": "script",
+    "source": " MEN",
+    "target": " 人"
+  },
+  {
+    "context": "script",
+    "source": "the battle",
+    "target": "战场"
+  },
+  {
+    "context": "script",
+    "source": "the map",
+    "target": "地图"
+  },
+  {
+    "context": "script",
+    "source": "the opening",
+    "target": "开局"
+  },
+  {
+    "context": "script",
+    "source": "off the front",
+    "target": "前线以外"
+  },
+  {
+    "context": "script",
+    "source": "%.0fx chosen",
+    "target": "已选 %.0f 倍速"
+  },
+  {
+    "context": "script",
+    "source": ", the war at 1x in the battle",
+    "target": "，进入战斗后按原速推进"
+  },
+  {
+    "context": "script",
+    "source": "TOWN",
+    "target": "城镇"
+  },
+  {
+    "context": "script",
+    "source": "IFV",
+    "target": "步兵战车"
+  },
+  {
+    "context": "script",
+    "source": "UGV",
+    "target": "无人地面车辆"
+  },
+  {
+    "context": "script",
+    "source": "HMG",
+    "target": "重机枪"
+  },
+  {
+    "context": "script",
+    "source": "HELI",
+    "target": "直升机"
+  },
+  {
+    "context": "script",
+    "source": "MG",
+    "target": "机枪"
+  },
+  {
+    "context": "script",
+    "source": "AA",
+    "target": "防空"
+  },
+  {
+    "context": "script",
+    "source": "FOB",
+    "target": "前沿基地"
+  },
+  {
+    "context": "ui",
+    "source": "FPV  %s",
+    "target": "第一视角  %s"
+  },
+  {
+    "context": "ui",
+    "source": "BUILDING  ",
+    "target": "建造中  "
+  },
+  {
+    "context": "ui",
+    "source": "no winner",
+    "target": "无胜者"
+  },
+  {
+    "context": "ui",
+    "source": "cover slots",
+    "target": "掩体位置"
+  },
+  {
+    "context": "ui",
+    "source": "EASTERN FRONTLINE VILLAGE",
+    "target": "东线前沿村庄"
+  },
+  {
+    "context": "ui",
+    "source": "REALISTIC EAST SNOW",
+    "target": "写实东部雪原"
+  },
+  {
+    "context": "ui",
+    "source": "ZONE ",
+    "target": "区域 "
+  },
+  {
+    "context": "ui",
+    "source": "SIEGE",
+    "target": "围攻"
+  },
+  {
+    "context": "ui",
+    "source": "TOWN",
+    "target": "城镇"
+  },
+  {
+    "context": "ui",
+    "source": "PHOTO",
+    "target": "摄影"
+  },
+  {
+    "context": "ui",
+    "source": "RANGE",
+    "target": "靶场"
+  },
+  {
+    "context": "ui",
+    "source": "ROYALE",
+    "target": "大逃杀"
+  },
+  {
+    "context": "ui",
+    "source": "HUNT",
+    "target": "猎杀"
+  },
+  {
+    "context": "ui",
+    "source": "LEOPARD 2A7V",
+    "target": "豹 2A7V"
+  },
+  {
+    "context": "ui",
+    "source": "%d FPS",
+    "target": "%d 帧/秒"
+  },
+  {
+    "context": "script",
+    "source": "Ammo is not money, and you never spend it. Your men refill their magazines from the crates at the base, and their lorries keep those crates stocked. You also have an ammo truck. You can bring this to the front line, and it will automatically bring you ammo from the forward operating base closest to it.",
+    "target": "补给点数用来买东西，弹药另算。士兵打空弹匣，就去基地的弹药箱补充；卡车会把箱子补满。你还有一辆弹药车，把它开到前线，它就会自动从最近的前进基地运弹药过来。"
+  },
+  {
+    "context": "script",
+    "source": "Finish your base and you get two things: a road back to the edge of the map, and a free supply lorry. It drives in, drops its load, watch the number tick up, and heads back for more. That road is your lifeline. Treat it like one.",
+    "target": "基地建好了，看，这条路一直通到地图边缘，你还白得了一辆补给车。车一进站卸货，补给点数就往上涨。卸完它会掉头，再跑一趟。这条路是你的命脉，守住了。"
+  },
+  {
+    "context": "script",
+    "source": "It all starts with a forward base. Press B, or open the BASE tab and pick a spot. But nothing pops out of the ground. You're putting down pegs and tape, and your men have to walk over and dig by hand. One man with a shovel? Takes forever. A whole section? Much quicker. Send the lads!",
+    "target": "先建一座前进基地。按 B，或打开「基地」选个位置。点下去只是钉桩拉线，把工地圈出来。还得让士兵过去，一锹一锹地挖。一个人得挖到什么时候？派一个班去就快多了。弟兄们，上！"
+  },
+  {
+    "context": "script",
+    "source": "Lose your final base and you lose the match. An empty base gets captured fast, but when your men are standing on it, nobody's taking it. So never leave home unguarded. Forget something? Hit the question mark any time. Now go build a base, and make the enemy's lorries very, very late. Good luck, Commander.",
+    "target": "最后一座基地丢了，这局也就输了。空基地转眼就会被占；只要还有自己人站在里面，敌人就拿不走。记得留人守家。忘了怎么操作，随时点问号。去吧，先建座基地，再想办法让对面的补给车晚点到。越晚越好。指挥官，祝你好运。"
+  },
+  {
+    "context": "script",
+    "source": "See a town? Put your men on the square with no enemy nearby. And as soon as it's yours, every town you hold boosts every delivery you get. Then dig in. The defence tab has trenches, wire, mines and machine guns. Or right-click a house with men selected, and fortify it with sandbags.",
+    "target": "看见那座镇子了吗？附近没有敌军时，把士兵派到广场就能占领。每占下一座城镇，从下一车起，每趟送来的补给都会增加。接着就地设防。「防御」里有战壕、铁丝网、地雷和机枪。也可以选中士兵，右键点一栋房屋，让他们用沙袋加固。"
+  },
+  {
+    "context": "script",
+    "source": "The barracks trains infantry. The factory rolls out vehicles. Research unlocks big toys, like tanks and marksmen. And the helipad gets you a Hind gunship, which is exactly as fun as it sounds. Who builds all this? Your men. By hand. Again.",
+    "target": "兵营训练步兵，工厂生产载具。搞研究还能解锁点厉害的，比如坦克和精确射手。建好直升机坪，就能用上「雌鹿」武装直升机。听着就过瘾吧？这些设施靠谁建？还是你的兵，还得亲自动手。"
+  },
+  {
+    "context": "script",
+    "source": "This number is supply. It's your only currency. It buys everything. Bases, buildings, soldiers, tanks. Run out and you're finished. So watch it nervously. Constantly.",
+    "target": "这个数字是补给点数，也是这局唯一能花的钱。建基地、盖设施、招兵、买坦克，全都从这儿扣。花光了可就麻烦了。盯紧点，别挪眼。"
+  },
+  {
+    "context": "script",
+    "source": "Want more money? Click a base and buy another lorry. Up to three per base. But lorries can be shot, and a dead lorry loses its whole load. Worse, if the enemy cuts a road or takes a base, everything beyond it goes dark. No lorries, no ammo. So guard your roads, and cut theirs.",
+    "target": "想多挣点补给？点一下基地，再买一辆补给车。每座基地最多配三辆。车被打掉，整车货也就没了。敌人要是截断道路或夺了基地，后面的补给线都会断。车进不去，弹药也送不到。看好自己的补给线，也别让对方的车跑得太顺。"
+  },
+  {
+    "context": "script",
+    "source": "Welcome back, Commander. Those little soldiers out there duck, dig, panic, drag their mates out of danger, all on their own. You don't aim their rifles. Your job is harder. Keep them armed and pointed the right way. Now let's go.",
+    "target": "欢迎回来，指挥官。看看场上这些小兵：遇险会低头，会挖工事，会慌，还会把战友拖回来。这些不用你指挥。瞄准也归他们。你的差事更难：别让他们缺枪少弹，带他们往该去的地方走。出发吧。"
+  },
+  {
+    "context": "script",
+    "source": "Where you build matters. A base near the objective flags earns far more per load than one hiding at the back. But the further forward you go, the easier you are cut off. Bases can't be crammed together either, and each one costs more than the last. Greed is good... until it isn't.",
+    "target": "基地建在哪儿，很有讲究。靠近目标旗点，每车挣的补给比缩在后方多得多。可建得越靠前，补给线也越容易断。基地不能挤在一起，而且新建一座就比上一座贵。多挣点当然好，别贪过了头。"
+  },
+  {
+    "context": "script",
+    "source": "PAUSED",
+    "target": "已暂停"
+  },
+  {
+    "context": "ui",
+    "source": "the M35 lorry, the M119 howitzer, the BTR-80, BMP-3, Stryker, M113, MT-LB, MaxxPro, Kozak-5, T-90A, Gepard, Kub, Tornado-G and TOS-1A",
+    "target": "M35 卡车、M119 榴弹炮，以及 BTR-80、BMP-3、斯特赖克、M113、MT-LB、MaxxPro、Kozak-5、T-90A、猎豹、库布、龙卷风-G 和 TOS-1A 模型"
+  },
+  {
+    "context": "ui",
+    "source": "the T-72, the BM-13 and the missile launcher",
+    "target": "T-72、BM-13 和导弹发射车模型"
+  },
+  {
+    "context": "ui",
+    "source": "the soldiers of the West, the East and the rebels",
+    "target": "西方、东方和反叛军的士兵模型"
+  },
+  {
+    "context": "ui",
+    "source": "the Ratnik",
+    "target": "“勇士”单兵系统模型"
+  },
+  {
+    "context": "ui",
+    "source": "the naval infantryman",
+    "target": "海军步兵模型"
+  },
+  {
+    "context": "ui",
+    "source": "the M4 and its sights",
+    "target": "M4 及其瞄具模型"
+  },
+  {
+    "context": "ui",
+    "source": "the AK",
+    "target": "AK 模型"
+  },
+  {
+    "context": "ui",
+    "source": "the ActorCore M4",
+    "target": "ActorCore 的 M4 模型"
+  },
+  {
+    "context": "ui",
+    "source": "the Apache",
+    "target": "阿帕奇直升机模型"
+  },
+  {
+    "context": "ui",
+    "source": "the Black Hawk",
+    "target": "黑鹰直升机模型"
+  },
+  {
+    "context": "ui",
+    "source": "the Bradley",
+    "target": "布雷德利战车模型"
+  },
+  {
+    "context": "ui",
+    "source": "the B-52",
+    "target": "B-52 模型"
+  },
+  {
+    "context": "ui",
+    "source": "the Spike",
+    "target": "“长钉”导弹模型"
+  },
+  {
+    "context": "ui",
+    "source": "the sniper's rifle and ghillie",
+    "target": "狙击步枪和伪装服模型"
+  },
+  {
+    "context": "ui",
+    "source": "the ground drone",
+    "target": "无人地面车辆模型"
+  },
+  {
+    "context": "ui",
+    "source": "the gun truck",
+    "target": "武装卡车模型"
+  },
+  {
+    "context": "ui",
+    "source": "the burnt-out jeep",
+    "target": "烧毁的吉普车模型"
+  },
+  {
+    "context": "ui",
+    "source": "the bridge tank",
+    "target": "架桥车模型"
+  },
+  {
+    "context": "ui",
+    "source": "the parachute",
+    "target": "降落伞模型"
+  },
+  {
+    "context": "ui",
+    "source": "the old cars and the panel blocks",
+    "target": "老式汽车和预制板住宅楼模型"
+  },
+  {
+    "context": "ui",
+    "source": "the industrial town",
+    "target": "工业小镇模型"
+  },
+  {
+    "context": "ui",
+    "source": "the scanned wrecks",
+    "target": "车辆残骸扫描模型"
+  },
+  {
+    "context": "ui",
+    "source": "the trenches, the bunkers and the sandbags",
+    "target": "战壕、掩体和沙袋模型"
+  },
+  {
+    "context": "ui",
+    "source": "the antenna and the crates",
+    "target": "天线和箱子模型"
+  },
+  {
+    "context": "ui",
+    "source": "the date palms and the war table's maps",
+    "target": "海枣树和沙盘上的地图"
+  },
+  {
+    "context": "ui",
+    "source": "FRONTLINES' war table, its candlestick, compass and AK",
+    "target": "FRONTLINES 的沙盘，以及桌上的烛台、指南针和 AK"
+  },
+  {
+    "context": "ui",
+    "source": "the autumn and winter trees",
+    "target": "秋季和冬季的树木模型"
+  },
+  {
+    "context": "ui",
+    "source": "Also from Sketchfab: Console Art Cybernetic, vertexmonster, davidtsoenyane, Mathias De Potter, Noah, Sousinho, zekson3d, Luka Feric, mohamedhussien, Varleyhal, klara.kacir, assetfactory, MaX3Dd, EXcaliburK117, evolveduk, stylo0, cstys1994 and Juka.",
+    "target": "以下素材作者也来自 Sketchfab：Console Art Cybernetic, vertexmonster, davidtsoenyane, Mathias De Potter, Noah, Sousinho, zekson3d, Luka Feric, mohamedhussien, Varleyhal, klara.kacir, assetfactory, MaX3Dd, EXcaliburK117, evolveduk, stylo0, cstys1994 和 Juka。"
+  },
+  {
+    "context": "ui",
+    "source": "the grenade through the door",
+    "target": "从门口投掷手榴弹的动画"
+  },
+  {
+    "context": "ui",
+    "source": "many of the men's moves",
+    "target": "多项士兵动作"
+  },
+  {
+    "context": "ui",
+    "source": "the tanks' engines and tracks",
+    "target": "坦克发动机和履带声"
+  },
+  {
+    "context": "ui",
+    "source": "the car alarm, the alert and the FPV drone (Freesound)",
+    "target": "汽车警报、警示音与第一视角无人机音效（Freesound）"
+  },
+  {
+    "context": "ui",
+    "source": "the meadows (Freesound)",
+    "target": "草地环境音（Freesound）"
+  },
+  {
+    "context": "ui",
+    "source": "the wind (Pixabay)",
+    "target": "风声（Pixabay）"
+  },
+  {
+    "context": "ui",
+    "source": "the air in the tunnels (Pixabay)",
+    "target": "隧道里的风声（Pixabay）"
+  },
+  {
+    "context": "ui",
+    "source": "ground, walls, rooms, rubble, trees and rocks",
+    "target": "地面、墙面、房间、瓦砾、树木和岩石"
+  },
+  {
+    "context": "ui",
+    "source": "roads, walls and floors",
+    "target": "路面、墙面和地板"
+  },
+  {
+    "context": "ui",
+    "source": "a steel plate in the industrial town (Unsplash)",
+    "target": "工业小镇中的钢板纹理（Unsplash）"
+  },
+  {
+    "context": "ui",
+    "source": "Poly Haven's artists: Rob Tuytel, Amal Kumar, Charlotte Baglioni, Dario Barresi, Dimitrios Savva, Rico Cilliers, Jenelle van Heerden, James Ray Cock, Greg Zaal, Jan Burghardt, Sergej Majboroda, Jurita Burger, Yann Kervran, colormass, eye-candy.xyz, Adam Nekola, Anzor Lezhava, Aron Łyczek, Arrangemonk, Benny Weimer, Caspian Fortune, Ethan Place, Fabi_G, Fran Calvente, Gabriel Radić, GurJas Studios, Joe Seabuhr, John Malcolm, Jorge Camacho, Kirill Sannikov, Kosan Aziz, Kuutti Siitonen, Luca B, MP, Mateusz Sadek, Maximilian Schuster, Mia Pecina Zorko, Monsta3D, Oliver Harries, Pacific Penguin, Patrik Pangerl, Rahul Chaudhary, SV Garip, Savva Zakharov, Sean Buckley, Serhii Khromov, Slinc, Thomas Paul Mouilleron, Ulan Cabanilla and Vibrant Nordic.",
+    "target": "Poly Haven 美术作者：Rob Tuytel, Amal Kumar, Charlotte Baglioni, Dario Barresi, Dimitrios Savva, Rico Cilliers, Jenelle van Heerden, James Ray Cock, Greg Zaal, Jan Burghardt, Sergej Majboroda, Jurita Burger, Yann Kervran, colormass, eye-candy.xyz, Adam Nekola, Anzor Lezhava, Aron Łyczek, Arrangemonk, Benny Weimer, Caspian Fortune, Ethan Place, Fabi_G, Fran Calvente, Gabriel Radić, GurJas Studios, Joe Seabuhr, John Malcolm, Jorge Camacho, Kirill Sannikov, Kosan Aziz, Kuutti Siitonen, Luca B, MP, Mateusz Sadek, Maximilian Schuster, Mia Pecina Zorko, Monsta3D, Oliver Harries, Pacific Penguin, Patrik Pangerl, Rahul Chaudhary, SV Garip, Savva Zakharov, Sean Buckley, Serhii Khromov, Slinc, Thomas Paul Mouilleron, Ulan Cabanilla 和 Vibrant Nordic。"
+  },
+  {
+    "context": "ui",
+    "source": "the crash reports",
+    "target": "崩溃报告"
+  },
+  {
+    "context": "ui",
+    "source": "the star on the flags",
+    "target": "旗帜上的星形图案"
+  },
+  {
+    "context": "ui",
+    "source": "Their licences, and those of the parts of the engine, are under THIRD-PARTY LICENCES.",
+    "target": "上述组件及引擎各部分的许可条款，请参阅「第三方许可协议」。"
+  },
+  {
+    "context": "ui",
+    "source": "the West's soldiers in battle",
+    "target": "西方阵营士兵的战场配音"
+  },
+  {
+    "context": "ui",
+    "source": "the West's high command",
+    "target": "西方阵营指挥部配音"
+  },
+  {
+    "context": "ui",
+    "source": "ISOMETRIC RTS, DEMO",
+    "target": "等距视角即时战略 · 试玩版"
+  },
+  {
+    "context": "ui",
+    "source": "the default: sharper shadows, more resolution",
+    "target": "默认画质：阴影更清晰，分辨率更高"
+  },
+  {
+    "context": "ui",
+    "source": "hard shadows, low resolution, fewer effects",
+    "target": "硬边阴影、低分辨率，特效较少"
+  },
+  {
+    "context": "ui",
+    "source": "reduced resolution, no bloom",
+    "target": "降低分辨率，关闭泛光"
+  },
+  {
+    "context": "ui",
+    "source": "full screen resolution, soft shadows, 4x MSAA, SSAO",
+    "target": "原生分辨率、柔和阴影、4 倍 MSAA 和屏幕空间环境光遮蔽"
+  },
+  {
+    "context": "ui",
+    "source": "full resolution, 8x MSAA, sharpest texture filtering",
+    "target": "原生分辨率、8 倍 MSAA，纹理过滤最清晰"
+  },
+  {
+    "context": "ui",
+    "source": "the men think, see and shoot the same at every preset. Renderer: ",
+    "target": "画质不影响士兵的判断、视野或射击。渲染器： "
+  },
+  {
+    "context": "ui",
+    "source": "Shouts",
+    "target": "士兵喊话"
+  },
+  {
+    "context": "ui",
+    "source": "High command",
+    "target": "指挥部语音"
+  },
+  {
+    "context": "ui",
+    "source": "Show FPS",
+    "target": "显示帧率"
+  },
+  {
+    "context": "ui",
+    "source": "Bodies & wrecks",
+    "target": "遗体与残骸保留时间"
+  },
+  {
+    "context": "ui",
+    "source": "Save every match",
+    "target": "保存每局记录"
+  },
+  {
+    "context": "ui",
+    "source": "Fill screen",
+    "target": "铺满屏幕"
+  },
+  {
+    "context": "ui",
+    "source": "Camera speed",
+    "target": "镜头移动速度"
+  },
+  {
+    "context": "ui",
+    "source": "Marker opacity",
+    "target": "标记不透明度"
+  },
+  {
+    "context": "ui",
+    "source": "Orders layout",
+    "target": "命令栏布局"
+  },
+  {
+    "context": "ui",
+    "source": "3 MIN",
+    "target": "3 分钟"
+  },
+  {
+    "context": "ui",
+    "source": "The smaller of the two. Quicker to build.",
+    "target": "小地图，生成更快。"
+  },
+  {
+    "context": "ui",
+    "source": "Regulars in MultiCam with the Leopard 2, APC and Bradley.",
+    "target": "穿 MultiCam 迷彩的正规军，配有豹 2 坦克、装甲运兵车和布雷德利步兵战车。"
+  },
+  {
+    "context": "ui",
+    "source": "Regulars in digital camouflage with the T-90 and BMP.",
+    "target": "穿数码迷彩的正规军，配有 T-90 坦克和 BMP 步兵战车。"
+  },
+  {
+    "context": "ui",
+    "source": "Irregulars with technicals, T-72s and Katyushas called in by a radar truck. The only side that digs tunnels.",
+    "target": "非正规军，配有武装皮卡和 T-72 坦克，雷达车可呼叫喀秋莎火力支援。只有这个阵营能挖地道。"
+  }
+]
