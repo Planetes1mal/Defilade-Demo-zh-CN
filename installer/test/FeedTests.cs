@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -36,21 +37,23 @@ internal static class FeedTests
 
     private static void Main(string[] args)
     {
+        try { Run(args); }
+        catch (Exception error)
+        {
+            for (var cause = error; cause != null; cause = cause.InnerException)
+                Console.Error.WriteLine("{0}: {1}\n{2}", cause.GetType().Name, cause.Message, cause.StackTrace);
+            Environment.ExitCode = 1;
+        }
+    }
+
+    private static void Run(string[] args)
+    {
         if (args.Length == 2 && args[0] == "--live")
         {
-            try
+            using (var feed = new ReleaseFeed())
             {
-                using (var feed = new ReleaseFeed())
-                {
-                    var live = feed.CheckAsync(args[1], null).GetAwaiter().GetResult();
-                    Console.WriteLine("LIVE metadata only: {0}, version {1}", live.Status, live.Version);
-                }
-            }
-            catch (Exception error)
-            {
-                for (var cause = error; cause != null; cause = cause.InnerException)
-                    Console.Error.WriteLine("{0}: {1}", cause.GetType().FullName, cause.Message);
-                Environment.ExitCode = 1;
+                var live = feed.CheckAsync(args[1], null).GetAwaiter().GetResult();
+                Console.WriteLine("LIVE metadata only: {0}, version {1}", live.Status, live.Version);
             }
             return;
         }
@@ -66,6 +69,7 @@ internal static class FeedTests
         CheckVerifiedDownload(tag, bytes, digest, args[1]);
         CheckCorruptDownload(tag, bytes, digest, args[1]);
         CheckPayloadValidation(bytes, digest);
+        CheckComponentUpdate(bytes, version, args[1]);
     }
 
     private static void CheckNoRelease()
@@ -186,6 +190,82 @@ internal static class FeedTests
     private static ReleaseFeed.CheckResult Check(ReleaseFeed feed, string repo, string installed)
     {
         return feed.CheckAsync(repo, installed).GetAwaiter().GetResult();
+    }
+
+    private static void CheckComponentUpdate(byte[] original, string version, string outputRoot)
+    {
+        var originalPackage = InstallerCore.ReadPackage(new MemoryStream(original));
+        string next = (new Version(version).Major + 1) + ".0.0";
+        string tag = "v" + next;
+        const string note = "defilade_zh/NOTICE.txt";
+        const string added = "defilade_zh/labels/medic.json";
+        byte[] content = Encoding.UTF8.GetBytes("Component update test.");
+        byte[] bytes;
+        using (var buffer = new MemoryStream())
+        {
+            buffer.Write(original, 0, original.Length);
+            using (var zip = new ZipArchive(buffer, ZipArchiveMode.Update, true))
+            {
+                var manifest = InstallerCore.Deserialize<InstallerCore.Manifest>(InstallerCore.Serialize(originalPackage.Manifest));
+                manifest.version = next;
+                var files = new List<InstallerCore.Fingerprint>(manifest.files);
+                files.Find(f => f.path == note).sha256 = Hash(content);
+                var extra = Encoding.UTF8.GetBytes("{}");
+                files.Add(new InstallerCore.Fingerprint { path = added, sha256 = Hash(extra) });
+                manifest.files = files.ToArray();
+                WriteEntry(zip, note, content);
+                WriteEntry(zip, added, extra);
+                WriteEntry(zip, "payload.json", InstallerCore.Serialize(manifest));
+            }
+            bytes = buffer.ToArray();
+        }
+        string digest = Hash(bytes);
+        string project = ReleaseFeed.ProjectRepository;
+        string api = "https://api.github.com/repos/" + project + "/releases/";
+        string asset = "https://github.com/" + project + "/releases/download/" + tag + "/payload.zip";
+        var fixture = new Fixture(url => url == api + "latest" || url == api + "tags/" + tag ?
+            Metadata(tag, bytes.Length, digest, url: asset) : url == asset ? Payload(bytes) : Status(HttpStatusCode.NotFound));
+        var trial = Directory.CreateDirectory(Path.Combine(outputRoot, Guid.NewGuid().ToString("N")));
+        try
+        {
+            using (var feed = new ReleaseFeed(fixture))
+            {
+                var release = Check(feed, project, version);
+                var updated = feed.DownloadAsync(release).GetAwaiter().GetResult();
+                var path = Path.Combine(trial.FullName, "local.zip");
+                File.WriteAllBytes(path, bytes);
+                Require(feed.OpenLocalAsync(path).GetAwaiter().GetResult().Manifest.version == next, "official ZIP verification failed");
+                Require(string.Join(",", fixture.Requests) == api + "latest," + asset + "," + api + "tags/" + tag,
+                    "the updater fetched more than the patch or downloaded the local ZIP a second time");
+
+                File.WriteAllBytes(Path.Combine(trial.FullName, "Defilade.exe"), new byte[0]);
+                File.WriteAllBytes(Path.Combine(trial.FullName, "Defilade.pck"), new byte[0]);
+                InstallerCore.Install(trial.FullName, originalPackage, (n, s) => {});
+                File.AppendAllText(Path.Combine(trial.FullName, InstallerCore.ConfigPath), "\n; user preference\n");
+                InstallerCore.Install(trial.FullName, updated, (n, s) => {});
+                Require(InstallerCore.ReadReceipt(trial.FullName).version == next &&
+                    Hash(File.ReadAllBytes(Path.Combine(trial.FullName, note))) == Hash(content) &&
+                    File.Exists(Path.Combine(trial.FullName, added)), "component update was not installed");
+                InstallerCore.Uninstall(trial.FullName, (n, s) => {});
+                Require(!File.Exists(Path.Combine(trial.FullName, added)) &&
+                    File.Exists(Path.Combine(trial.FullName, InstallerCore.ConfigPath)), "uninstall or config preservation failed");
+                using (var mismatch = new ReleaseFeed(new Fixture(url => Metadata(tag, bytes.Length, Hash(original), url: asset))))
+                    Expect<InvalidDataException>(() => mismatch.OpenLocalAsync(path).GetAwaiter().GetResult());
+            }
+            using (var foreign = new ReleaseFeed(new Fixture(url => url == Api ? Metadata(tag, bytes.Length, digest) : Payload(bytes))))
+                Expect<InstallerCore.ReleaseVerificationRequired>(() => foreign.DownloadAsync(Check(foreign, Repo, version)).GetAwaiter().GetResult());
+            Require(!InstallerCore.IsManagedPath("Defilade.exe") && !InstallerCore.IsManagedPath("defilade_zh/../Defilade.exe") &&
+                !InstallerCore.IsManagedPath("defilade_zh/con.json"), "package paths extend outside the mod");
+        }
+        finally { trial.Delete(true); }
+        Console.WriteLine("PASS same installer updates official components, accepts matching local ZIP, preserves config and rejects other sources");
+    }
+
+    private static void WriteEntry(ZipArchive archive, string name, byte[] bytes)
+    {
+        var existing = archive.GetEntry(name);
+        if (existing != null) existing.Delete();
+        using (var stream = archive.CreateEntry(name).Open()) stream.Write(bytes, 0, bytes.Length);
     }
 
     private static string DownloadUrl(string tag)

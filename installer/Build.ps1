@@ -44,6 +44,7 @@ $trustedSource = Join-Path $build 'TrustedPayload.g.cs'
     ''
     'internal static class TrustedPayload'
     '{'
+    ('    internal const string Version = "{0}";' -f ([Version]::Parse($manifest.version)).ToString(3))
     ('    internal const string TranslationFile = "{0}";' -f $translationFile)
     '    internal static readonly Dictionary<string, string> Files = new Dictionary<string, string>(StringComparer.Ordinal)'
     '    {'

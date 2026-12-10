@@ -65,7 +65,7 @@ internal sealed class InstallerWindow : Window
     private bool compactMode;
     private bool finished;
     private bool initialized;
-    private string repository = "Planetes1mal/Defilade-Demo-zh-CN";
+    private string repository = ReleaseFeed.ProjectRepository;
     private string packageDisplay = "";
 
     internal InstallerWindow()
@@ -268,7 +268,24 @@ internal sealed class InstallerWindow : Window
             }
         };
         checkUpdates.Click += async (sender, args) => await CheckUpdates();
-        primary.Click += async (sender, args) => await Apply(false);
+        var chooseFeed = new MenuItem { Header = "选择更新来源…" };
+        chooseFeed.Click += async (sender, args) =>
+        {
+            var choice = ChooseRepository();
+            if (choice != null)
+            {
+                repository = choice;
+                await CheckUpdates();
+            }
+        };
+        checkUpdates.ContextMenu = new ContextMenu();
+        checkUpdates.ContextMenu.Items.Add(chooseFeed);
+        checkUpdates.ToolTip = "检查补丁更新。右键可选择其他更新来源。";
+        primary.Click += async (sender, args) =>
+        {
+            if (PackageBehind()) await RepairInstalled();
+            else await Apply(false);
+        };
         remove.Click += async (sender, args) =>
         {
             if (MessageBox.Show(this, "从当前游戏目录卸载此汉化？已改动的文件会保留。", "卸载汉化",
@@ -347,7 +364,12 @@ internal sealed class InstallerWindow : Window
 
     private async Task SelectPackage(string path)
     {
-        await LoadPackage(path, () => InstallerCore.ReadPackage(path));
+        bool needsPublishedComponents = InstallerCore.NeedsPublishedComponents(installed);
+        await LoadPackage(path, () =>
+        {
+            using (var feed = new ReleaseFeed())
+                return feed.OpenLocalAsync(path, needsPublishedComponents).GetAwaiter().GetResult();
+        });
     }
 
     private async Task LoadPackage(string display, Func<InstallerCore.Package> read)
@@ -372,10 +394,7 @@ internal sealed class InstallerWindow : Window
 
     private async Task CheckUpdates()
     {
-        var choice = ChooseRepository();
-        if (choice == null)
-            return;
-        repository = choice;
+        string target = directory;
         string current = installed == null ? (payload == null ? "0.0.0" : payload.Manifest.version) : installed.version;
         SetRunning(true, "正在查看 GitHub 的补丁发布");
         try
@@ -389,17 +408,22 @@ internal sealed class InstallerWindow : Window
                     return;
                 }
 
-                if (MessageBox.Show(this, release.Message + Environment.NewLine + "下载并校验此安装包？",
+                string question = target == null ? "下载补丁后选择游戏目录？" :
+                    "关闭游戏后，下载并安装到以下目录？" + Environment.NewLine + target;
+                if (MessageBox.Show(this, release.Message + Environment.NewLine + repository + Environment.NewLine + question,
                     "发现汉化更新", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
                 {
                     Report(release.Message, Muted);
                     return;
                 }
 
-                Report("正在下载并校验安装包", Muted);
+                Report("正在下载并校验补丁包", Muted);
                 payload = await feed.DownloadAsync(release);
                 SetPackageDisplay("GitHub 发布包 · " + release.Version);
-                Report("安装包已校验。确认目录后点击更新。", Success);
+                if (target != null && directory == target)
+                    await Apply(false);
+                else
+                    Report("补丁包已校验。请选择游戏目录后安装。", Success);
             }
         }
         catch (Exception error)
@@ -410,6 +434,28 @@ internal sealed class InstallerWindow : Window
         {
             SetRunning(false, null);
         }
+    }
+
+    private bool PackageBehind()
+    {
+        return payload != null && installed != null && new Version(payload.Manifest.version) < new Version(installed.version);
+    }
+
+    private async Task RepairInstalled()
+    {
+        SetRunning(true, "正在获取已安装版本的正式补丁包");
+        try
+        {
+            using (var feed = new ReleaseFeed())
+            {
+                var release = await feed.ProjectVersionAsync(installed.version);
+                payload = await feed.DownloadAsync(release);
+                SetPackageDisplay("GitHub 发布包 · " + release.Version);
+            }
+            await Apply(false);
+        }
+        catch (Exception error) { Report(FriendlyError(error), Error); }
+        finally { SetRunning(false, null); }
     }
 
     private string ChooseRepository()
@@ -514,7 +560,7 @@ internal sealed class InstallerWindow : Window
     private void RefreshControls()
     {
         bool canModify = !running && directory != null;
-        bool behind = payload != null && installed != null && new Version(payload.Manifest.version) < new Version(installed.version);
+        bool behind = PackageBehind();
         selectFolder.IsEnabled = !running;
         selectPackage.IsEnabled = !running;
         checkUpdates.IsEnabled = !running;
@@ -522,9 +568,9 @@ internal sealed class InstallerWindow : Window
         packageField.IsReadOnly = running;
         bool pathEntered = packageField.Text != packageDisplay && !string.IsNullOrWhiteSpace(packageField.Text);
         selectPackage.Content = pathEntered ? "校验 ZIP" : "选择 ZIP";
-        primary.IsEnabled = canModify && payload != null && !behind;
+        primary.IsEnabled = canModify && payload != null;
         remove.IsEnabled = canModify && installed != null;
-        primary.Content = installed == null ? "安装汉化" : behind ? "需要较新安装包" :
+        primary.Content = installed == null ? "安装汉化" : behind ? "修复已安装版本" :
             payload != null && new Version(payload.Manifest.version) > new Version(installed.version) ? "更新汉化" : "修复汉化";
         packageState.Foreground = payload == null ? Muted : Success;
         if (payload == null)
@@ -536,8 +582,8 @@ internal sealed class InstallerWindow : Window
                 (versions == null || versions.Length == 0 ? "" : " · 实测构建 " + string.Join("、", versions));
             if (behind)
             {
-                packageState.Text = "所选安装包低于游戏目录中已安装的汉化版本。";
-                packageState.Foreground = Error;
+                packageState.Text = "已安装汉化 " + installed.version + "。你可以检查更新，也可以重新获取该版本来修复文件。";
+                packageState.Foreground = Muted;
             }
         }
         UpdateSteps();

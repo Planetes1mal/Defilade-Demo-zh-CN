@@ -16,6 +16,7 @@ internal static class InstallerCore
     internal const string TranslationPath = TrustedPayload.TranslationFile;
     internal const string Product = "DefiladeDemoZhCN";
     internal const int AppId = 5592220;
+    internal const int MaxPackageFiles = 64;
     internal static readonly Encoding Utf8 = new UTF8Encoding(false, true);
     private const int MaxBundleBytes = 64 * 1024 * 1024;
     private const int MaxManifestBytes = 64 * 1024;
@@ -61,6 +62,20 @@ internal static class InstallerCore
     private static readonly Regex HashPattern = new Regex(@"\A[0-9a-fA-F]{64}\z", RegexOptions.CultureInvariant);
     private static readonly Regex VersionPattern = new Regex(@"\A[0-9]+\.[0-9]+\.[0-9]+\z", RegexOptions.CultureInvariant);
     private static readonly Regex BuildPattern = new Regex(@"\A[0-9]{1,20}\z", RegexOptions.CultureInvariant);
+    private static readonly Regex ModulePath = new Regex(
+        @"\Adefilade_zh/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:gd|json|cfg|dat|txt|ttf|otf)\z", RegexOptions.CultureInvariant);
+    private static readonly Regex DeviceName = new Regex(
+        @"(?:\A|/)(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|/|\z)", RegexOptions.CultureInvariant);
+
+    internal sealed class ReleaseVerificationRequired : IOException
+    {
+        internal readonly string PackageVersion;
+        internal ReleaseVerificationRequired(string version)
+            : base("此包包含不同的运行组件或译文规则。请用“检查更新”获取本项目的正式版。")
+        {
+            PackageVersion = version;
+        }
+    }
 
     internal sealed class Fingerprint
     {
@@ -89,11 +104,13 @@ internal static class InstallerCore
     {
         internal readonly Manifest Manifest;
         internal readonly Dictionary<string, byte[]> Content;
+        internal readonly bool FromProjectRelease;
 
-        internal Package(Manifest manifest, Dictionary<string, byte[]> content)
+        internal Package(Manifest manifest, Dictionary<string, byte[]> content, bool fromProjectRelease)
         {
             Manifest = manifest;
             Content = content;
+            FromProjectRelease = fromProjectRelease;
         }
     }
 
@@ -117,14 +134,14 @@ internal static class InstallerCore
             return ReadPackage(file);
     }
 
-    internal static Package ReadPackage(Stream bundle)
+    internal static Package ReadPackage(Stream bundle, bool verifiedProjectRelease = false)
     {
-        using (var archive = new ZipArchive(bundle, ZipArchiveMode.Read))
+        using (var archive = new ZipArchive(bundle, ZipArchiveMode.Read, true))
         {
             var entries = new Dictionary<string, ZipArchiveEntry>(StringComparer.Ordinal);
             foreach (var entry in archive.Entries)
             {
-                if ((entry.FullName != "payload.json" && !AllowedPaths.Contains(entry.FullName)) || entries.ContainsKey(entry.FullName))
+                if ((entry.FullName != "payload.json" && !IsPayloadPath(entry.FullName)) || entries.ContainsKey(entry.FullName))
                     throw new InvalidDataException("安装包包含未允许或重复的项目：" + entry.FullName);
                 entries.Add(entry.FullName, entry);
             }
@@ -140,11 +157,8 @@ internal static class InstallerCore
                 throw new InvalidDataException("安装包的版本或游戏标识无效。");
 
             var files = ValidateFingerprints(manifest.files);
-            if (RequiredPaths.Any(required => !files.ContainsKey(required)) || files.Count + 1 != entries.Count)
+            if (RequiredPaths.Any(required => !files.ContainsKey(required)) || !files.ContainsKey(TranslationPath) || files.Count + 1 != entries.Count)
                 throw new InvalidDataException("安装包的文件与清单不一致。");
-            if (files.Count != TrustedPayload.Files.Count + 1 || !files.ContainsKey(TranslationPath) ||
-                TrustedPayload.Files.Any(trusted => !files.ContainsKey(trusted.Key) || !EqualHash(files[trusted.Key], trusted.Value)))
-                throw new InvalidDataException("安装包替换了本安装器绑定的组件。请选择只更新译表的新包，或使用对应的新安装器。");
 
             long total = 0;
             var contents = new Dictionary<string, byte[]>(StringComparer.Ordinal);
@@ -163,9 +177,12 @@ internal static class InstallerCore
                 contents.Add(listed.Key, bytes);
             }
 
+            if (!verifiedProjectRelease && (files.Count != TrustedPayload.Files.Count + 1 ||
+                TrustedPayload.Files.Any(trusted => !files.ContainsKey(trusted.Key) || !EqualHash(files[trusted.Key], trusted.Value))))
+                throw new ReleaseVerificationRequired(manifest.version);
             if (TranslationPath == "defilade_zh/messages_zh_CN.json")
-                CatalogUpdate.Verify(contents[TranslationPath]);
-            return new Package(manifest, contents);
+                CatalogUpdate.Verify(contents[TranslationPath], verifiedProjectRelease, manifest.version);
+            return new Package(manifest, contents, verifiedProjectRelease);
         }
     }
 
@@ -248,6 +265,8 @@ internal static class InstallerCore
                 var next = package == null
                     ? new Dictionary<string, string>(StringComparer.Ordinal)
                     : ValidateFingerprints(package.Manifest.files);
+                if (package != null && !package.FromProjectRelease && NeedsPublishedComponents(installed))
+                    throw new IOException("此译表对应的组件与已安装版本不同。请通过“检查更新”获取完整补丁。");
                 var preserved = new List<string>();
                 var changes = PlanChanges(root, package, previous, next, preserved);
                 var receipt = package == null ? null : Serialize(new Receipt
@@ -320,7 +339,26 @@ internal static class InstallerCore
 
     internal static bool IsManagedPath(string path)
     {
-        return path != null && (path == ReceiptPath || AllowedPaths.Contains(path));
+        return path == ReceiptPath || IsPayloadPath(path);
+    }
+
+    internal static bool NeedsPublishedComponents(Receipt installed)
+    {
+        if (installed == null || new Version(installed.version) <= new Version(TrustedPayload.Version))
+            return false;
+        var previous = ValidateFingerprints(installed.files);
+        return previous.Count != TrustedPayload.Files.Count + 1 ||
+            TrustedPayload.Files.Any(p => !previous.ContainsKey(p.Key) || !EqualHash(previous[p.Key], p.Value));
+    }
+
+    private static bool IsPayloadPath(string path)
+    {
+        if (path == null || path.Length > 128 || path == "defilade_zh/fonts/custom.ttf")
+            return false;
+        if (AllowedPaths.Contains(path))
+            return true;
+        return ModulePath.IsMatch(path) && !DeviceName.IsMatch(path) &&
+            !AllowedPaths.Contains(path, StringComparer.OrdinalIgnoreCase);
     }
 
     internal static string GameFile(string root, string relative)
@@ -384,12 +422,12 @@ internal static class InstallerCore
 
     private static Dictionary<string, string> ValidateFingerprints(Fingerprint[] files)
     {
-        if (files == null || files.Length == 0 || files.Length > AllowedPaths.Count)
+        if (files == null || files.Length == 0 || files.Length > MaxPackageFiles)
             throw new InvalidDataException("清单的文件列表无效。");
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var file in files)
         {
-            if (file == null || file.path == null || !AllowedPaths.Contains(file.path) ||
+            if (file == null || !IsPayloadPath(file.path) ||
                 result.ContainsKey(file.path) || !ValidHash(file.sha256))
                 throw new InvalidDataException("清单包含未允许的路径、重复项目或无效的文件校验值。");
             result.Add(file.path, file.sha256);

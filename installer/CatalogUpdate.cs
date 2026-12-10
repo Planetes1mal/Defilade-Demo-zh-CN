@@ -45,40 +45,46 @@ internal static class CatalogUpdate
         return rest != null && arr.Count == rest.Count && arr.Cast<object>().Zip(rest.Cast<object>(), Same).All(x => x);
     }
 
-    internal static void Verify(byte[] bytes)
+    internal static void Verify(byte[] bytes, bool verifiedProjectRelease, string version)
     {
         var table = Parse(bytes);
+        object language, ui;
+        if (table == null || !table.TryGetValue("lang", out language) || !Equals(language, "zh_CN") ||
+            !table.TryGetValue("ui", out ui) || !(ui is IDictionary<string, object>))
+            throw new InvalidDataException("安装包缺少简体中文译表。");
+        var items = (IDictionary<string, object>)ui;
+        if (items.Count == 0 || items.Any(item => item.Key.Length == 0 || !(item.Value is string)))
+            throw new InvalidDataException("译文条目必须包含原文和译文。");
+        if (verifiedProjectRelease)
+            return;
+
         var original = Bundled.Value;
-        if (table == null || table.Count != original.Count || !original.Keys.All(table.ContainsKey))
-            throw new InvalidDataException("译表与本安装器的数据格式不同。");
+        if (table.Count != original.Count || !original.Keys.All(table.ContainsKey))
+            throw new InstallerCore.ReleaseVerificationRequired(version);
         foreach (var kv in original)
         {
             if (kv.Key == "ui")
-            {
-                var items = table[kv.Key] as IDictionary<string, object>;
-                if (items == null || items.Any(item => item.Key.Length == 0 || !(item.Value is string)))
-                    throw new InvalidDataException("译文条目必须包含原文和译文。");
-            }
-            else if (kv.Key == "tutorial_clips")
+                continue;
+            if (kv.Key == "tutorial_clips")
             {
                 var was = (IDictionary<string, object>)kv.Value;
                 var now = table[kv.Key] as IDictionary<string, object>;
                 if (now == null || now.Count != was.Count || !was.Keys.All(k => now.ContainsKey(k) && now[k] is string))
-                    throw new InvalidDataException("教程字幕与当前游戏的音频清单不符。");
+                    throw new InstallerCore.ReleaseVerificationRequired(version);
             }
             else if (kv.Key == "licenses")
             {
                 var was = (IDictionary<string, object>)kv.Value;
                 var now = table[kv.Key] as IDictionary<string, object>;
                 if (now == null || now.Count != was.Count || !was.Keys.All(now.ContainsKey))
-                    throw new InvalidDataException("许可条目与当前引擎不符。");
+                    throw new InstallerCore.ReleaseVerificationRequired(version);
                 foreach (var item in was)
                 {
                     var before = (IDictionary<string, object>)item.Value;
                     var after = now[item.Key] as IDictionary<string, object>;
                     if (after == null || before.Count != after.Count ||
                         !before.All(p => after.ContainsKey(p.Key) && (p.Key == "translation" || p.Key == "source" ? after[p.Key] is string : Same(p.Value, after[p.Key]))))
-                        throw new InvalidDataException("许可原文或格式与当前引擎不符。");
+                        throw new InstallerCore.ReleaseVerificationRequired(version);
                 }
             }
             else if (kv.Key == "patterns")
@@ -86,14 +92,14 @@ internal static class CatalogUpdate
                 var oldPatterns = kv.Value as IList;
                 var newPatterns = table[kv.Key] as IList;
                 if (oldPatterns == null || newPatterns == null || oldPatterns.Count != newPatterns.Count)
-                    throw new InvalidDataException("此版本修改了匹配规则，需要新版安装器。");
+                    throw new InstallerCore.ReleaseVerificationRequired(version);
                 for (int i = 0; i < oldPatterns.Count; i++)
                 {
                     var was = oldPatterns[i] as IDictionary<string, object>;
                     var now = newPatterns[i] as IDictionary<string, object>;
                     if (was == null || now == null || was.Count != now.Count ||
                         !was.All(p => now.ContainsKey(p.Key) && (p.Key == "replace" ? now[p.Key] is string : Same(now[p.Key], p.Value))))
-                        throw new InvalidDataException("此版本修改了匹配规则，需要新版安装器。");
+                        throw new InstallerCore.ReleaseVerificationRequired(version);
                 }
             }
             else if (kv.Key == "entries")
@@ -101,18 +107,18 @@ internal static class CatalogUpdate
                 var oldRows = kv.Value as IList;
                 var rows = table[kv.Key] as IList;
                 if (oldRows == null || rows == null || rows.Count != oldRows.Count)
-                    throw new InvalidDataException("此版本修改了菜单结构，需要新版安装器。");
+                    throw new InstallerCore.ReleaseVerificationRequired(version);
                 for (int i = 0; i < rows.Count; i++)
                 {
                     var was = oldRows[i] as IDictionary<string, object>;
                     var now = rows[i] as IDictionary<string, object>;
                     if (was == null || now == null || was.Count != now.Count ||
                         !was.All(p => now.ContainsKey(p.Key) && (p.Key == "target" ? now[p.Key] is string || now[p.Key] == null : Same(now[p.Key], p.Value))))
-                        throw new InvalidDataException("菜单标识或原文与安装器绑定的版本不符。");
+                        throw new InstallerCore.ReleaseVerificationRequired(version);
                 }
             }
             else if (!Same(kv.Value, table[kv.Key]))
-                throw new InvalidDataException("更新包修改了语言资源以外的结构，需要相应版本的安装器。");
+                throw new InstallerCore.ReleaseVerificationRequired(version);
         }
     }
 }

@@ -11,6 +11,7 @@ using System.Web.Script.Serialization;
 
 internal sealed class ReleaseFeed : IDisposable
 {
+    internal const string ProjectRepository = "Planetes1mal/Defilade-Demo-zh-CN";
     private const int MaxReleaseBytes = 1024 * 1024;
     private const int MaxPayloadBytes = 64 * 1024 * 1024;
     private const string AssetName = "payload.zip";
@@ -42,9 +43,10 @@ internal sealed class ReleaseFeed : IDisposable
         internal readonly long Size;
         internal readonly Uri DownloadUrl;
         internal readonly string Sha256;
+        internal readonly bool FromProject;
 
         internal CheckResult(CheckStatus status, string version, string message, long size = 0,
-            Uri downloadUrl = null, string sha256 = null)
+            Uri downloadUrl = null, string sha256 = null, bool fromProject = false)
         {
             Status = status;
             Version = version;
@@ -52,6 +54,7 @@ internal sealed class ReleaseFeed : IDisposable
             Size = size;
             DownloadUrl = downloadUrl;
             Sha256 = sha256;
+            FromProject = fromProject;
         }
     }
 
@@ -105,7 +108,23 @@ internal sealed class ReleaseFeed : IDisposable
         if (!string.IsNullOrEmpty(installedVersion) && !TryParseVersion(installedVersion, out installed))
             throw new ArgumentException("已安装版本不是有效的三段式版本号。");
 
-        var url = new Uri("https://api.github.com/repos/" + repository + "/releases/latest");
+        return await FetchReleaseAsync(repository, "latest", installed).ConfigureAwait(false);
+    }
+
+    internal async Task<CheckResult> ProjectVersionAsync(string version)
+    {
+        Version parsed;
+        if (!TryParseVersion(version, out parsed))
+            throw new InvalidDataException("补丁版本号无效。");
+        var release = await FetchReleaseAsync(ProjectRepository, "tags/v" + version, null).ConfigureAwait(false);
+        if (release.Status != CheckStatus.UpdateAvailable || release.Version != version)
+            throw new InvalidDataException("项目发行页中找不到可校验的 v" + version + " 补丁包。");
+        return release;
+    }
+
+    private async Task<CheckResult> FetchReleaseAsync(string repository, string endpoint, Version installed)
+    {
+        var url = new Uri("https://api.github.com/repos/" + repository + "/releases/" + endpoint);
         using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30)))
         using (var response = await GetAsync(url, GitHubMediaType, timeout.Token).ConfigureAwait(false))
         {
@@ -131,23 +150,51 @@ internal sealed class ReleaseFeed : IDisposable
             bytes = await ReadContentsAsync(response.Content, (int)release.Size, timeout.Token).ConfigureAwait(false);
         }
 
-        if (bytes.LongLength != release.Size)
-            throw new InvalidDataException("下载大小与 GitHub 发布信息不一致。");
+        InstallerCore.Package package;
+        using (var archive = new MemoryStream(bytes, false))
+            package = ReadVerifiedAsset(archive, release);
+        if (destinationPath != null)
+            SaveNewFile(destinationPath, bytes);
+        return package;
+    }
+
+    internal async Task<InstallerCore.Package> OpenLocalAsync(string path, bool needsPublishedComponents = false)
+    {
+        using (var file = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            if (file.Length > MaxPayloadBytes)
+                throw new InvalidDataException("补丁包超过 64 MB。");
+            string version;
+            try
+            {
+                var package = InstallerCore.ReadPackage(file);
+                if (!needsPublishedComponents)
+                    return package;
+                version = package.Manifest.version;
+            }
+            catch (InstallerCore.ReleaseVerificationRequired needs) { version = needs.PackageVersion; }
+            var release = await ProjectVersionAsync(version).ConfigureAwait(false);
+            file.Position = 0;
+            return ReadVerifiedAsset(file, release);
+        }
+    }
+
+    private static InstallerCore.Package ReadVerifiedAsset(Stream archive, CheckResult release)
+    {
+        if (archive.Length != release.Size)
+            throw new InvalidDataException("补丁包大小与 GitHub 发布信息不一致。");
         using (var sha256 = SHA256.Create())
         {
-            var actual = BitConverter.ToString(sha256.ComputeHash(bytes)).Replace("-", "");
+            var actual = BitConverter.ToString(sha256.ComputeHash(archive)).Replace("-", "");
             if (!InstallerCore.EqualHash(actual, release.Sha256))
                 throw new InvalidDataException("下载文件的 SHA-256 与 GitHub 发布信息不一致。");
         }
 
-        InstallerCore.Package package;
-        using (var archive = new MemoryStream(bytes, false))
-            package = InstallerCore.ReadPackage(archive);
+        archive.Position = 0;
+        var package = InstallerCore.ReadPackage(archive, verifiedProjectRelease: release.FromProject);
         if (package.Manifest.version != release.Version)
             throw new InvalidDataException("安装包版本与 GitHub 发布标签不一致。");
 
-        if (destinationPath != null)
-            SaveNewFile(destinationPath, bytes);
         return package;
     }
 
@@ -199,7 +246,8 @@ internal sealed class ReleaseFeed : IDisposable
             throw new InvalidDataException("GitHub 提供的 SHA-256 格式无效。");
 
         return new CheckResult(CheckStatus.UpdateAvailable, versionText, "发现汉化更新 " + versionText + "。",
-            assetInfo.size, downloadUrl, assetInfo.digest.Substring(hashPrefix.Length));
+            assetInfo.size, downloadUrl, assetInfo.digest.Substring(hashPrefix.Length),
+            string.Equals(repository, ProjectRepository, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool TryParseVersion(string value, out Version version)

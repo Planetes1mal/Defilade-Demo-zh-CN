@@ -9,7 +9,7 @@ internal static class FileTransaction
     private const string TransactionName = ".defilade-zh-transaction";
     private const string JournalName = "journal.json";
     private const string CommittedName = "committed";
-    private static readonly Regex StageFileName = new Regex(@"\A[0-9]{1,2}\.(before|after|swap)\z", RegexOptions.CultureInvariant);
+    private static readonly Regex StageFileName = new Regex(@"\A[0-9]{1,3}\.(before|after|swap)\z", RegexOptions.CultureInvariant);
 
     internal sealed class Change
     {
@@ -122,7 +122,7 @@ internal static class FileTransaction
             throw new IOException("现有恢复目录内没有完整的安装记录。");
         var journal = InstallerCore.Deserialize<Journal>(File.ReadAllBytes(journalPath));
         if (journal == null || journal.product != InstallerCore.Product || journal.schemaVersion != 1 ||
-            journal.changes == null || journal.changes.Length == 0 || journal.changes.Length > 30 ||
+            journal.changes == null || journal.changes.Length == 0 || journal.changes.Length > 2 * InstallerCore.MaxPackageFiles + 1 ||
             journal.changes.Any(entry => entry == null || !InstallerCore.IsManagedPath(entry.path) ||
                 (entry.before != null && !InstallerCore.ValidHash(entry.before)) ||
                 (entry.after != null && !InstallerCore.ValidHash(entry.after)) || InstallerCore.EqualHash(entry.before, entry.after)) ||
