@@ -1,14 +1,14 @@
 # Defilade Demo 简体中文补丁
 
-**[下载与安装](#下载与安装)** · [0.2.1 版本说明](docs/releases/v0.2.1.md)
+**[下载与安装](#下载与安装)** · [0.2.2 版本说明](docs/releases/v0.2.2.md)
 
 适用于 64 位 Windows 上的 Steam 试玩版。单人教程、局内界面和回放使用简体中文。十段教学旁白带有中文字幕。游戏字体采用思源黑体，教程标题与操作指令使用不同字号。
 
 ## 下载与安装
 
-1. 首次公开发布后，从[本项目的发行页](https://github.com/Planetes1mal/Defilade-Demo-zh-CN/releases/latest)下载 **Defilade-Demo-ZH.exe**。安装器已内置补丁。如果你拿到的是源码，可以按[构建说明](docs/build.md)生成同名安装器。
+1. 从[本项目的发行页](https://github.com/Planetes1mal/Defilade-Demo-zh-CN/releases/latest)下载 **Defilade-Demo-ZH.exe**。安装器已内置补丁。0.2.2 更新了字体排版，已安装旧版的玩家也需要下载新版安装器。如果你拿到的是源码，可以按[构建说明](docs/build.md)生成同名安装器。
 2. 关闭游戏，双击安装器。核对它从 Steam 找到的游戏目录。需要手动选择时，选中同时包含 `Defilade.exe` 和 `Defilade.pck` 的文件夹。
-3. 点 **安装汉化**。已安装 0.1.0 或 0.2.0 的玩家，用本版安装器点 **更新汉化**。进度达到 100% 后，从 Steam 启动游戏。主菜单应显示“设置”。
+3. 首次安装点 **安装汉化**。已安装旧版的玩家点 **更新汉化**。进度达到 100% 后，从 Steam 启动游戏。主菜单应显示“设置”。
 
 ## 更新或恢复英文
 
@@ -24,6 +24,6 @@
 
 ## 来源与许可
 
-本补丁基于 Minidoracat 的 Defilade_zh v0.2.4，补译了 305 项，按使用场景修订了 302 项。例如，电台通话结束时的 `OVER` 译为“完毕”，报告弹着点时译为“偏上”。
+本补丁基于 Minidoracat 的 Defilade_zh v0.2.4，补译了 305 项，按使用场景修订了 308 项。例如，电台通话结束时的 `OVER` 译为“完毕”，报告弹着点时译为“偏上”。
 
 游戏由 RBGames 开发。本项目是玩家制作的非官方补丁。补丁代码采用 MIT 许可，社区译文和本项目的译文贡献采用 CC BY 4.0。字体和断行数据各自保留原许可。[上游版本](https://github.com/Minidoracat/Defilade_zh/releases/tag/v0.2.4) · [完整署名与许可](docs/licenses.md)

@@ -77,7 +77,37 @@
   {
     "context": "ui",
     "source": "TRAIN MEDEVAC",
-    "target": "训练担架组"
+    "target": "训练担架兵"
+  },
+  {
+    "context": "script",
+    "source": "MEDEVAC",
+    "target": "担架兵"
+  },
+  {
+    "context": "script",
+    "source": "MEDEVACS",
+    "target": "担架兵"
+  },
+  {
+    "context": "ui",
+    "source": "MEDEVACS",
+    "target": "担架兵"
+  },
+  {
+    "context": "script",
+    "source": "MEDEVAC MEN",
+    "target": "担架兵"
+  },
+  {
+    "context": "script",
+    "source": "Medevacs ready.",
+    "target": "担架兵已就位。"
+  },
+  {
+    "context": "script",
+    "source": "Trains medevac men and heals the casualties they bring in.",
+    "target": "训练担架兵，救治他们抬回来的伤员。"
   },
   {
     "context": "script",
@@ -577,7 +607,7 @@
   {
     "context": "ui",
     "source": "Build a medic tent, click it and press TRAIN MEDEVAC, stretcher bearers will run out and carry your wounded back, select the tent and right click the ground to set where they pick them up.",
-    "target": "建好医疗帐篷后，点击帐篷，再选“训练担架组”。担架兵会出发把伤员抬回来。选中帐篷并右键点击地面，就能指定伤员接运点。"
+    "target": "建好医疗帐篷后，点击帐篷，再选“训练担架兵”。担架兵会出发把伤员抬回来。选中帐篷并右键点击地面，就能指定伤员接运点。"
   },
   {
     "context": "ui",

@@ -20,7 +20,7 @@ UPSTREAM = TOOLS / "defilade-localization"
 SOURCE = UPSTREAM / "source-v0.2.4"
 RELEASE = UPSTREAM / "Defilade_zh-win64-v0.2.4.zip"
 EVIDENCE = PROJECT / "evidence" / "full-catalog"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 LANG = "zh_CN"
 BASE = "defilade_zh/"
 MESSAGES = BASE + "messages_zh_CN.json"
@@ -314,6 +314,7 @@ def build_payload(output, review_paths, additions_paths, tested_builds, version,
         raise ValueError("译表语言或上游资源定位数据发生变化。")
     attach_scope(files, messages, rules, FORMAT_TOKEN.pattern)
     attach_radio(messages["sinks"])
+    messages["sinks"]["files"].append("scripts/ui/rts_sidebar.gdc")
     combined = extend_messages(messages["ui"])
     messages["licenses"] = read_licenses()
     files[BASE + "licenses_scope.gd"] = (ROOT / "licenses_scope.gd").read_bytes()

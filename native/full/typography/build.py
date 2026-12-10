@@ -40,8 +40,8 @@ def apply(files: dict[str, bytes]) -> None:
         b"\t_noto = ff\n"
         b'\tif lang == "zh_CN":\n'
         b"\t\tvar tree := Engine.get_main_loop() as SceneTree\n"
-        b"\t\tif tree != null and not tree.node_added.is_connected(_TYPOGRAPHY.style_settings_note):\n"
-        b"\t\t\ttree.node_added.connect(_TYPOGRAPHY.style_settings_note)\n",
+        b"\t\tif tree != null and not tree.node_added.is_connected(_TYPOGRAPHY.style_label):\n"
+        b"\t\t\ttree.node_added.connect(_TYPOGRAPHY.style_label)\n",
     )
 
     patcher_path = BASE + "patcher.gd"
@@ -74,13 +74,20 @@ def apply(files: dict[str, bytes]) -> None:
         b"\tvar g := parse_gdc(raw)\n\tif g == null:\n\t\treturn PackedByteArray()\n\tvar wrap_ok:",
         b'\tvar is_coach := ctx == "scripts/ui/coach.gdc"\n'
         b'\tvar is_guide := ctx == "scripts/ui/ui_guide.gdc"\n'
-        b"\tvar g := parse_gdc(raw, is_coach or is_guide)\n"
-        b"\tif g == null:\n\t\treturn PackedByteArray()\n\tvar wrap_ok:",
+        b'\tvar is_card := ctx == "scripts/ui/console_look.gdc"\n'
+        b'\tvar is_sidebar := ctx == "scripts/ui/rts_sidebar.gdc"\n'
+        b"\tvar g := parse_gdc(raw, is_coach or is_guide or is_card or is_sidebar)\n"
+        b"\tif g == null:\n\t\treturn PackedByteArray()\n"
+        b"\tif is_sidebar:\n\t\treturn serialize_gdc(g) if _TYPOGRAPHY.adjust_card(raw, g, true) else PackedByteArray()\n"
+        b"\tvar wrap_ok:",
     )
     files[patcher_path] = replace_once(
         patcher,
         b"\tvar changed := _redirect_wrap_splits(g, wrap_ok) if not wrap_ok.is_empty() else 0\n",
         b"\tvar changed := _redirect_wrap_splits(g, wrap_ok) if not wrap_ok.is_empty() else 0\n"
         b"\tif is_coach and _TYPOGRAPHY.adjust_coach(raw, g):\n\t\tchanged += 1\n"
-        b"\telif is_guide and _TYPOGRAPHY.adjust_guide(raw, g):\n\t\tchanged += 1\n",
+        b"\telif is_guide and _TYPOGRAPHY.adjust_guide(raw, g):\n\t\tchanged += 1\n"
+        b'\telif is_card:\n\t\tvar caption_hook := [["_foot_lines", "word", "#w"]]\n'
+        b"\t\tif not find_hook_points(g, caption_hook).is_empty() and _TYPOGRAPHY.adjust_card(raw, g, false):\n"
+        b"\t\t\thooks = hooks + caption_hook\n\t\t\tchanged += 1\n",
     )
